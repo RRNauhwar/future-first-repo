@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Futures First Interview Handbook — Rahul Chaudhary</title>
+<style>
+/* ============ FONT FALLBACK FOR SYMBOLS (stars, arrows, bullets) ============ */
+@font-face { font-family: 'DejaVu Sans'; font-weight: normal; font-style: normal;
+  src: url('/projects/sandbox/future-first-repo/fonts/DejaVuSans.ttf'); }
+@font-face { font-family: 'DejaVu Sans'; font-weight: bold; font-style: normal;
+  src: url('/projects/sandbox/future-first-repo/fonts/DejaVuSans-Bold.ttf'); }
+@font-face { font-family: 'DejaVu Sans'; font-weight: normal; font-style: italic;
+  src: url('/projects/sandbox/future-first-repo/fonts/DejaVuSans-Oblique.ttf'); }
+@font-face { font-family: 'DejaVu Sans Mono'; font-weight: normal; font-style: normal;
+  src: url('/projects/sandbox/future-first-repo/fonts/DejaVuSansMono.ttf'); }
+
+/* ============ PAGE SETUP ============ */
+@page {
+  size: A4;
+  margin: 20mm 16mm 18mm 16mm;
+  @top-center {
+    content: "Futures First Interview Handbook — Rahul Chaudhary";
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 8pt; color: #8a94a6; padding-bottom: 4pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9pt; color: #55607a;
+  }
+  @bottom-left {
+    content: "Confidential — Personal Prep Document";
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 7.5pt; color: #aab2c0;
+  }
+}
+@page cover { margin: 0; @top-center { content: ""; } @bottom-right { content: ""; } @bottom-left { content: ""; } }
+@page :first { }
+
+/* ============ BASE ============ */
+* { box-sizing: border-box; }
+html { -weasy-hyphens: none; }
+body {
+  font-family: 'Helvetica Neue', 'Segoe UI', Arial, 'Noto Sans', 'DejaVu Sans', sans-serif;
+  font-size: 10.3pt; line-height: 1.5; color: #1f2733; margin: 0; padding: 0;
+}
+h1, h2, h3, h4 { color: #0b2545; line-height: 1.25; }
+p { margin: 0 0 7pt 0; text-align: justify; }
+ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
+li { margin-bottom: 3pt; }
+strong { color: #0b2545; }
+a { color: #13315c; text-decoration: none; }
+code, .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 9pt; }
+
+/* ============ COVER ============ */
+.cover {
+  page: cover; height: 297mm; width: 210mm;
+  background: linear-gradient(150deg, #06132b 0%, #0b2545 45%, #13315c 100%);
+  color: #fff; padding: 40mm 22mm; position: relative;
+}
+.cover .kicker { font-size: 11pt; letter-spacing: 4pt; text-transform: uppercase; color: #8fb4e8; margin-bottom: 10mm; }
+.cover h1 { color: #fff; font-size: 40pt; line-height: 1.05; margin: 0 0 6mm 0; }
+.cover h1 .thin { font-weight: 300; color: #cfe0f5; display:block; font-size: 26pt; margin-top: 3mm; }
+.cover .rule { width: 60mm; height: 3pt; background: #e8b04b; margin: 8mm 0; }
+.cover .who { font-size: 15pt; color: #eaf1fb; margin-bottom: 2mm; }
+.cover .who strong { color: #fff; }
+.cover .meta strong { color: #eaf1fb; }
+.cover .meta { font-size: 10.5pt; color: #a9c1e0; line-height: 1.7; margin-top: 4mm; }
+.cover .footer-note { position: absolute; bottom: 28mm; left: 22mm; right: 22mm; font-size: 9pt; color: #7f9bc4; border-top: 1px solid #2a4a74; padding-top: 4mm; }
+.cover .badge { display:inline-block; border:1px solid #4d6a97; border-radius: 20px; padding: 3pt 12pt; font-size: 9pt; color:#cfe0f5; margin: 2pt 3pt 2pt 0; }
+
+/* ============ SECTION DIVIDERS ============ */
+.section-divider {
+  page-break-before: always; height: 240mm; display: flex; flex-direction: column;
+  justify-content: center; border-left: 8pt solid #e8b04b; padding-left: 14mm;
+}
+.section-divider .num { font-size: 15pt; letter-spacing: 3pt; color: #8a94a6; text-transform: uppercase; }
+.section-divider h1 { font-size: 34pt; margin: 4mm 0; color:#0b2545; }
+.section-divider p { font-size: 11pt; color: #55607a; max-width: 150mm; }
+
+h2.sec { page-break-before: always; font-size: 20pt; border-bottom: 3px solid #0b2545; padding-bottom: 4pt; margin: 0 0 10pt 0; }
+h3 { font-size: 13.5pt; margin: 14pt 0 5pt 0; color:#13315c; }
+h4 { font-size: 11.5pt; margin: 10pt 0 4pt 0; color:#1f4e79; }
+
+/* ============ TOC ============ */
+.toc h1 { font-size: 24pt; border-bottom: 3px solid #0b2545; padding-bottom:6pt; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc > ul > li { margin: 5pt 0; font-weight: 600; color:#0b2545; font-size: 11pt; }
+.toc ul ul { padding-left: 12pt; margin-top: 3pt; }
+.toc ul ul li { font-weight: 400; color:#3a4658; font-size: 9.8pt; }
+
+/* ============ CALLOUT BOXES ============ */
+.qcard { border: 1px solid #d6deea; border-radius: 6px; padding: 9pt 11pt; margin: 9pt 0; page-break-inside: avoid; background:#fbfcfe; }
+.qcard .q { font-weight: 700; color:#0b2545; font-size: 10.6pt; margin-bottom: 5pt; }
+.qcard .q .qn { color:#c8922a; margin-right: 5pt; }
+.lbl { display:inline-block; font-size: 8pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; padding: 1.5pt 6pt; border-radius: 3px; margin: 6pt 0 3pt 0; }
+.lbl.why { background:#eaf1fb; color:#13315c; }
+.lbl.ans { background:#e7f6ec; color:#1c7a43; }
+.lbl.mist { background:#fdeaea; color:#b23b3b; }
+.lbl.follow { background:#f3ecfa; color:#6b3fa0; }
+.box { border-left: 4px solid #0b2545; background:#f4f7fb; padding: 8pt 11pt; margin: 8pt 0; border-radius: 0 5px 5px 0; page-break-inside: avoid; }
+.box.tip { border-left-color:#1c7a43; background:#f0f9f3; }
+.box.warn { border-left-color:#b23b3b; background:#fdf3f3; }
+.box.gold { border-left-color:#e8b04b; background:#fef8ec; }
+.box .bt { font-weight:700; color:#0b2545; display:block; margin-bottom:3pt; }
+
+/* ============ TABLES ============ */
+table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 9.3pt; page-break-inside: avoid; }
+th { background:#0b2545; color:#fff; text-align:left; padding: 5pt 7pt; font-size: 9pt; }
+td { border-bottom: 1px solid #dde3ec; padding: 5pt 7pt; vertical-align: top; }
+tr:nth-child(even) td { background:#f5f8fc; }
+table.cmp th { background:#13315c; }
+
+/* ============ CODE ============ */
+pre { background:#0f1b2d; color:#e6edf6; padding: 9pt 11pt; border-radius: 5px; font-size: 8.6pt; line-height:1.45; overflow:hidden; white-space: pre-wrap; word-wrap: break-word; margin: 7pt 0; page-break-inside: avoid; }
+pre .cm { color:#7d93b2; }
+code.inline { background:#eef2f8; padding: 1pt 4pt; border-radius: 3px; color:#b23b3b; }
+
+/* ============ MISC ============ */
+.stars { color:#e8b04b; letter-spacing:1pt; }
+.pill { display:inline-block; background:#eaf1fb; color:#13315c; border-radius: 10px; padding: 1pt 8pt; font-size: 8.3pt; font-weight:600; margin: 1pt 2pt; }
+.small { font-size: 9pt; color:#55607a; }
+.center { text-align:center; }
+.flow { border:1px dashed #9fb2ce; border-radius:6px; padding:8pt; margin:8pt 0; background:#f7faff; font-size:9.3pt; page-break-inside:avoid; }
+.flow .step { display:block; margin:2pt 0; }
+.arrow { color:#c8922a; font-weight:700; }
+hr.soft { border:none; border-top:1px solid #e0e6ef; margin:12pt 0; }
+.two-col { column-count: 2; column-gap: 14pt; }
+.tag-legend span { margin-right:10pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<div class="cover">
+  <div class="kicker">Interview Preparation Handbook</div>
+  <h1>Futures First
+    <span class="thin">Financial Market Intern — Complete Interview Handbook</span>
+  </h1>
+  <div class="rule"></div>
+  <div class="who">Prepared exclusively for <strong>Rahul Chaudhary</strong></div>
+  <div class="meta">
+    B.E. Electronics &amp; Communication Engineering &middot; CCET, Chandigarh (2023–2027)<br>
+    GATE CSE Qualified &middot; AI Automation Intern @ D2 Automation<br>
+    Flagship Project: <strong>TradeLab AI</strong> — AI-Powered Trading Decision Simulator
+  </div>
+  <div style="margin-top:10mm;">
+    <span class="badge">Company &amp; Derivatives</span>
+    <span class="badge">Role Breakdown</span>
+    <span class="badge">Resume Q&amp;A</span>
+    <span class="badge">Project Deep-Dive</span>
+    <span class="badge">Finance</span>
+    <span class="badge">Aptitude</span>
+    <span class="badge">Technical</span>
+    <span class="badge">HR &amp; Behavioral</span>
+    <span class="badge">Stress &amp; Mock</span>
+    <span class="badge">Top 200 Questions</span>
+  </div>
+  <div class="footer-note">
+    This document is tailored to Rahul Chaudhary's actual resume, projects, and the Futures First
+    (Hertshten Group) Financial Market Intern profile. Finance concepts are explained from zero and
+    escalated to interview depth. &copy; Personal preparation use only.
+  </div>
+</div>
+
+<!-- ===================== HOW TO USE ===================== -->
+<h2 class="sec">How to Use This Handbook</h2>
+<p>This handbook is built around one idea: <strong>Futures First is not hiring a finance graduate — it is hiring a fast, disciplined, quantitative thinker who is genuinely curious about markets.</strong> That is exactly the story your resume can tell. You are a GATE-qualified engineer with a near-perfect aptitude score, you have already built an AI trading-decision simulator (TradeLab AI), and you understand pattern recognition, risk management and decision-making under uncertainty from having <em>engineered</em> those concepts.</p>
+
+<div class="box gold"><span class="bt">The 3 pillars this handbook keeps returning to</span>
+<ol style="margin-bottom:0;">
+<li><strong>Quantitative speed &amp; accuracy</strong> — the aptitude test is a hard filter. Your GATE aptitude score (13.69/15) proves you can do this; you just need to rebuild the speed.</li>
+<li><strong>Genuine market curiosity</strong> — you don't need to be an expert, but you must be able to talk about what moved a market recently and <em>why</em>, and reason about cause and effect.</li>
+<li><strong>Decision-making under uncertainty + emotional discipline</strong> — this is literally what TradeLab AI evaluates. Use your own project as your language for these concepts.</li>
+</ol></div>
+
+<h3>Recommended study sequence</h3>
+<table>
+<tr><th>When</th><th>Focus</th><th>Sections</th></tr>
+<tr><td>Weeks out</td><td>Understand the firm &amp; the markets; build finance vocabulary</td><td>1, 2, 5</td></tr>
+<tr><td>Daily</td><td>Timed quick-math &amp; aptitude drills (the real filter)</td><td>6</td></tr>
+<tr><td>Mid-prep</td><td>Rehearse your story: resume + projects out loud</td><td>3, 4, 8, 9</td></tr>
+<tr><td>Pressure-test</td><td>Stress interview &amp; full mock, find cracks</td><td>10, 11, 12</td></tr>
+<tr><td>Night before</td><td>One-day revision guide + Top 200 skim</td><td>13, 14</td></tr>
+</table>
+
+<div class="box warn"><span class="bt">Honesty note (read this)</span>
+Wherever your resume shows a genuine gap for a markets role — you have <em>no formal finance coursework</em>, and your project code was not available to me — this handbook flags it explicitly and tells you what to learn, rather than papering over it. An interviewer will find these gaps in minutes; better that you find them first. See <strong>Section 12</strong>.</div>
+
+<!-- ===================== TOC ===================== -->
+<div class="toc" style="page-break-before:always;">
+<h1>Table of Contents</h1>
+<ul>
+<li>How to Use This Handbook</li>
+<li>Section 1 — Futures First: Company Analysis &amp; Derivatives From Zero
+  <ul><li>Who Futures First is &middot; Business &amp; revenue model &middot; What derivatives are &middot; Futures, options, commodities, equity/currency/interest-rate futures &middot; Global exchanges &middot; Why traders use derivatives &middot; Risks &middot; Terminology glossary</li></ul></li>
+<li>Section 2 — The Job Role, Broken Down
+  <ul><li>What you actually do daily &middot; The skill stack (technical, analytical, communication, research, decision-making, pattern recognition, risk, psychology, sentiment, TA, FA) and how each is used</li></ul></li>
+<li>Section 3 — Resume-Based Questions (every line)
+  <ul><li>The ECE→markets pivot &middot; GATE &middot; D2 Automation &middot; skills &middot; education &middot; certifications &middot; extra-curriculars — each with why-asked, ideal answer, mistakes, follow-ups</li></ul></li>
+<li>Section 4 — Project Deep-Dive: TradeLab AI &amp; Deal Hunt
+  <ul><li>Beginner → Expert &middot; architecture, DB, backend, frontend, AI, security, performance, scalability, deployment, trade-offs, failure cases</li></ul></li>
+<li>Section 5 — Finance &amp; Markets (beginner → interview level)</li>
+<li>Section 6 — Quantitative Aptitude (with full solutions &amp; speed methods)</li>
+<li>Section 7 — Technical Questions (Python, SQL, DBMS, OS, CN, OOP, DSA, React/Node, System Design)</li>
+<li>Section 8 — HR Questions with strong sample answers</li>
+<li>Section 9 — 100 Behavioral Questions (STAR)</li>
+<li>Section 10 — Stress Interview (challenge, interrupt, cross-question)</li>
+<li>Section 11 — Full Mock Interview (start to finish)</li>
+<li>Section 12 — Weakness Analysis &amp; What to Learn Before the Interview</li>
+<li>Section 13 — High-Probability Questions, Ranked (Top 50 &times; 6)</li>
+<li>Section 14 — One-Day Revision Guide + Top 200 Highest-Probability Questions</li>
+</ul>
+</div>
+
+
+<!-- ===================== SECTION 1 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section One</div>
+  <h1>Futures First: Company Analysis &amp; Derivatives From Zero</h1>
+  <p>Everything explained assuming you have never opened a finance textbook. We start with plain-English analogies, then escalate to the vocabulary an interviewer expects you to use fluently.</p>
+</div>
+
+<h2 class="sec">1.1 Who Futures First Is</h2>
+<p><strong>Futures First (Futures First Info Services)</strong> is a <strong>proprietary trading and market-research firm</strong> and part of the <strong>Hertshten Group</strong>. It has operated in India for more than two decades and runs <strong>five offices</strong> — Gurgaon, Kolkata, Bengaluru, Hyderabad and Jaipur. Its analysts and traders work on some of the <strong>world's most liquid exchange-traded derivatives</strong> (global futures and options across interest rates, bonds, equity indices, currencies and commodities), using in-house technology, disciplined risk management and data-driven decision-making.</p>
+
+<div class="box"><span class="bt">The single most important phrase: &ldquo;proprietary trading&rdquo;</span>
+&ldquo;Proprietary&rdquo; (or &ldquo;prop&rdquo;) trading means the firm trades <strong>its own capital</strong> to make a profit — <em>not</em> client money. There are no external customers whose portfolios they manage. This one fact explains almost everything about the culture: because it is the firm's own money at risk, they care intensely about <strong>risk management, discipline, and hiring people who think clearly under pressure</strong>. Contrast this with a bank or broker, which earns fees/commissions from clients. <span class="small">(Content rephrased for compliance.)</span></div>
+
+<h3>Why this matters for your interview</h3>
+<p>Everything they screen for flows from the prop-trading model: fast quantitative reasoning, comfort with probability and uncertainty, emotional control, and curiosity about <em>why</em> markets move. You are not expected to arrive as a finance expert — they run intensive in-house training. You <em>are</em> expected to prove you can learn fast and think in numbers and probabilities.</p>
+
+<h2 class="sec">1.2 Business Model &amp; Revenue Model</h2>
+<table class="cmp">
+<tr><th>Question</th><th>Plain-English answer</th></tr>
+<tr><td>What is the &ldquo;product&rdquo;?</td><td>There is no product sold to customers. The output is <strong>profitable trading decisions</strong> in global derivatives markets.</td></tr>
+<tr><td>How does it make money?</td><td>By <strong>buying low and selling high</strong> (or selling high then buying back low) on futures/options, capturing price differences, spreads between related contracts, and mispricings — using its own capital.</td></tr>
+<tr><td>What are &ldquo;spreads&rdquo;?</td><td>Instead of betting on outright market direction, a lot of prop trading is <strong>relative-value</strong>: buy one contract and sell a related one, and profit when the <em>price relationship</em> between them corrects. This is lower-risk than pure directional bets.</td></tr>
+<tr><td>Where does the edge come from?</td><td>Speed of analysis, superior research, pattern recognition, understanding of how news translates into price, and disciplined risk control — not from client fees.</td></tr>
+<tr><td>What is the cost base?</td><td>Talent (analysts/traders), technology and data, exchange/clearing fees, and the capital itself.</td></tr>
+</table>
+
+<div class="box tip"><span class="bt">Interview-ready one-liner</span>
+&ldquo;Futures First is a proprietary trading firm — it deploys its own capital in the world's most liquid exchange-traded derivatives and earns returns from disciplined, research-driven trading and relative-value strategies, rather than from client commissions. That's why the culture is so focused on quantitative rigour and risk management.&rdquo;</div>
+
+<h2 class="sec">1.3 What Are Derivatives? (Start Here)</h2>
+<p>A <strong>derivative</strong> is a financial contract whose value is <strong>derived from something else</strong> — called the <strong>underlying</strong>. The underlying can be a stock, a stock index (like Nifty), a bond, an interest rate, a currency pair, or a commodity (gold, crude oil, wheat).</p>
+
+<div class="box gold"><span class="bt">The everyday analogy that always lands</span>
+Imagine a farmer and a bread company in <strong>June</strong>. The farmer will harvest wheat in <strong>November</strong> and fears the price might <em>fall</em>. The bread company needs wheat in November and fears the price might <em>rise</em>. In June they agree: &ldquo;In November, I will sell you 1 tonne of wheat at &#8377;25,000, no matter the market price then.&rdquo; That agreement is a <strong>forward/futures contract</strong>. Its value is <em>derived</em> from the future price of wheat. Neither party owns anything new today — they own a <strong>contract</strong>. That's a derivative.</div>
+
+<p>Two things the analogy teaches:</p>
+<ul>
+<li><strong>Hedging</strong> — both parties used the contract to <em>remove uncertainty</em> (lock a price). This is risk-reduction.</li>
+<li><strong>Speculation</strong> — a third person who is neither a farmer nor a baker could take one side of that contract purely to <em>profit</em> if they think they know which way wheat prices will move. This is risk-taking. Prop firms are mostly on this side, but in a disciplined, risk-managed way.</li>
+</ul>
+
+<h3>The four building blocks (memorise this table)</h3>
+<table class="cmp">
+<tr><th>Instrument</th><th>What it is</th><th>Obligation?</th><th>Everyday feel</th></tr>
+<tr><td><strong>Forward</strong></td><td>Custom, private agreement to trade an asset at a set price on a future date</td><td>Both sides <strong>must</strong> transact</td><td>A private handshake deal</td></tr>
+<tr><td><strong>Future</strong></td><td>A <em>standardised</em> forward traded on an <strong>exchange</strong>, guaranteed by a clearing house</td><td>Both sides <strong>must</strong> transact</td><td>The handshake deal, but standardised, public and guaranteed</td></tr>
+<tr><td><strong>Option</strong></td><td>The <em>right, not the obligation</em>, to buy (call) or sell (put) at a set price</td><td>Buyer has a <strong>choice</strong>; seller is obligated if buyer exercises</td><td>Paying a small booking fee to reserve a price</td></tr>
+<tr><td><strong>Swap</strong></td><td>An agreement to exchange cash flows (e.g. fixed interest for floating)</td><td>Both sides transact per schedule</td><td>&ldquo;I'll pay your fixed EMI, you pay my floating one&rdquo;</td></tr>
+</table>
+
+<h2 class="sec">1.4 Futures Contracts (In Depth)</h2>
+<p>A <strong>futures contract</strong> is a standardised, exchange-traded agreement to buy or sell a defined quantity of an underlying at a <strong>pre-agreed price</strong> on a <strong>fixed future date</strong> (expiry). Because it trades on an exchange, several things are standardised: contract size (&ldquo;lot size&rdquo;), expiry dates, and tick size (the minimum price movement).</p>
+
+<h4>Key mechanics you must be able to explain</h4>
+<ul>
+<li><strong>Long vs short:</strong> Going <em>long</em> = you agreed to <strong>buy</strong> (you profit if price rises). Going <em>short</em> = you agreed to <strong>sell</strong> (you profit if price falls). Crucially, you can <strong>sell first and buy later</strong> in futures — you don't need to own the asset to sell it.</li>
+<li><strong>Margin:</strong> You don't pay the full contract value. You post a good-faith deposit called <strong>initial margin</strong> (a small % of contract value). This creates <strong>leverage</strong>.</li>
+<li><strong>Mark-to-market (MTM):</strong> Every day, profits/losses are settled to your account based on the day's closing price. If losses eat into your margin, you get a <strong>margin call</strong> to top it up.</li>
+<li><strong>Clearing house:</strong> A central counterparty sits between buyer and seller and guarantees the trade, so you're not exposed to the other party defaulting. This removes <em>counterparty risk</em> — the big advantage of futures over private forwards.</li>
+<li><strong>Settlement:</strong> Either <em>physical</em> (actual delivery of the asset) or <em>cash</em> (just the price difference is paid). Most financial futures are cash-settled.</li>
+</ul>
+
+<div class="box"><span class="bt">Worked example (say this out loud)</span>
+Nifty futures lot = 50 units. You go long at 24,000. Contract value = 24,000 &times; 50 = &#8377;12,00,000. But margin might be ~12%, so you post ~&#8377;1,44,000. If Nifty rises to 24,200, your gain = (24,200&minus;24,000)&times;50 = &#8377;10,000 on &#8377;1,44,000 posted — about <strong>7%</strong> return from a <strong>0.83%</strong> move. That amplification is <strong>leverage</strong> — and it cuts both ways.</div>
+
+<h2 class="sec">1.5 Options</h2>
+<p>An <strong>option</strong> gives its buyer a <strong>right without obligation</strong>. Two types:</p>
+<ul>
+<li><strong>Call option</strong> — the right to <strong>buy</strong> the underlying at a set price (the <strong>strike</strong>). You buy calls when you expect the price to <strong>rise</strong>.</li>
+<li><strong>Put option</strong> — the right to <strong>sell</strong> at the strike. You buy puts when you expect the price to <strong>fall</strong>.</li>
+</ul>
+<p>The buyer pays a <strong>premium</strong> (the option's price) upfront. That premium is the <strong>maximum the buyer can lose</strong>. The seller (writer) collects the premium but takes on obligation and potentially large losses.</p>
+
+<table class="cmp">
+<tr><th>Term</th><th>Meaning (plain English)</th></tr>
+<tr><td>Strike price</td><td>The pre-agreed price at which the option can be exercised.</td></tr>
+<tr><td>Premium</td><td>What the buyer pays the seller for the right. The option's market price.</td></tr>
+<tr><td>In-the-money (ITM)</td><td>Exercising would make money right now (e.g. call strike below market price).</td></tr>
+<tr><td>Out-of-the-money (OTM)</td><td>Exercising would lose money; option has only &ldquo;time value&rdquo; left.</td></tr>
+<tr><td>Intrinsic value</td><td>The immediate exercise value (how deep ITM it is).</td></tr>
+<tr><td>Time value</td><td>Extra premium for the <em>chance</em> the option moves further ITM before expiry.</td></tr>
+<tr><td>Expiry</td><td>The date the option ceases to exist.</td></tr>
+</table>
+
+<div class="box gold"><span class="bt">The &ldquo;insurance&rdquo; analogy for options</span>
+A put option is like <strong>insurance on a stock you own</strong>: you pay a premium; if the stock crashes you're protected; if nothing bad happens you simply lose the premium — like an unclaimed insurance policy. This analogy instantly explains why buyers have limited loss (the premium) and why sellers behave like insurance companies (collect many small premiums, occasionally pay big claims).</div>
+
+<h4>The Greeks (know the names + one line each)</h4>
+<table>
+<tr><th>Greek</th><th>Measures sensitivity of option price to…</th></tr>
+<tr><td>Delta (&Delta;)</td><td>a &#8377;1 move in the underlying</td></tr>
+<tr><td>Gamma (&Gamma;)</td><td>the rate of change of Delta itself</td></tr>
+<tr><td>Theta (&Theta;)</td><td>the passage of time (&ldquo;time decay&rdquo; — hurts buyers)</td></tr>
+<tr><td>Vega (&nu;)</td><td>a change in volatility</td></tr>
+<tr><td>Rho (&rho;)</td><td>a change in interest rates</td></tr>
+</table>
+
+<h2 class="sec">1.6 The Asset Classes You'll Hear About</h2>
+<h3>Commodities</h3>
+<p>Physical goods traded on exchanges: energy (crude oil, natural gas), metals (gold, silver, copper), and agriculture (wheat, corn, soybeans). Commodity futures let producers/consumers hedge and let traders speculate. <strong>Gold</strong> is a classic &ldquo;safe-haven&rdquo; asset (rises in fear/uncertainty); <strong>crude oil</strong> is driven by global supply/demand, OPEC decisions and geopolitics.</p>
+
+<h3>Equity Futures</h3>
+<p>Futures on individual stocks or (more commonly) on <strong>stock indices</strong> like Nifty 50, Bank Nifty, S&amp;P 500, or the Dow. Index futures let you take a view on a whole market in one trade and are among the most liquid instruments in the world.</p>
+
+<h3>Currency Futures</h3>
+<p>Standardised contracts to exchange one currency for another at a future date — e.g. <strong>USD/INR</strong>, EUR/USD. Used to hedge exchange-rate risk (importers, exporters) and to speculate on macro moves (central-bank policy, trade balances, capital flows).</p>
+
+<h3>Interest Rate Futures — Futures First's bread and butter</h3>
+<p>These derive their value from <strong>interest rates</strong> or interest-bearing instruments (government bonds/treasuries). When market interest rates <strong>rise</strong>, bond prices <strong>fall</strong> (inverse relationship) — so these contracts let traders take views on the direction of rates set/anticipated from central banks like the US Federal Reserve, the ECB, the Bank of England and the RBI. Global interest-rate and bond futures (US Treasuries, Bunds, etc.) are extremely liquid and are a core focus for firms like Futures First.</p>
+
+<div class="box warn"><span class="bt">Learn this inverse relationship cold — it's a favourite question</span>
+<strong>Interest rates UP &rarr; bond prices DOWN</strong> (and vice-versa). Intuition: if new bonds are issued paying 8%, an old bond paying 6% is less attractive, so its price must fall until its effective yield matches. Bond price and yield move in <em>opposite</em> directions.</div>
+
+<h2 class="sec">1.7 Global Exchanges (Where This Trades)</h2>
+<table>
+<tr><th>Exchange</th><th>Region</th><th>Known for</th></tr>
+<tr><td>CME Group (CME, CBOT, NYMEX, COMEX)</td><td>USA</td><td>Interest rates, equity index, energy, metals, agri futures</td></tr>
+<tr><td>ICE (Intercontinental Exchange)</td><td>US/UK</td><td>Energy (Brent crude), soft commodities, rates</td></tr>
+<tr><td>Eurex</td><td>Europe</td><td>European bond futures (Bund/Bobl/Schatz), index options</td></tr>
+<tr><td>CBOE</td><td>USA</td><td>Options; home of the VIX volatility index</td></tr>
+<tr><td>NSE &amp; BSE</td><td>India</td><td>Nifty/Bank Nifty/Sensex derivatives, stock F&amp;O</td></tr>
+<tr><td>MCX</td><td>India</td><td>Commodity futures (gold, crude, base metals)</td></tr>
+<tr><td>SGX, HKEX, TOCOM</td><td>Asia</td><td>Asian index, rate and commodity products</td></tr>
+</table>
+
+<h2 class="sec">1.8 Why Traders Use Derivatives</h2>
+<table class="cmp">
+<tr><th>Purpose</th><th>What it means</th><th>Example</th></tr>
+<tr><td><strong>Hedging</strong></td><td>Reduce/offset an existing risk</td><td>An airline buys crude futures to lock fuel costs</td></tr>
+<tr><td><strong>Speculation</strong></td><td>Take a deliberate position to profit from a view</td><td>A trader shorts Nifty futures expecting a fall</td></tr>
+<tr><td><strong>Leverage</strong></td><td>Control a large position with small capital</td><td>Post 10% margin, control 100% exposure</td></tr>
+<tr><td><strong>Arbitrage</strong></td><td>Lock a risk-free profit from a price discrepancy</td><td>Same asset priced differently on two venues</td></tr>
+<tr><td><strong>Price discovery</strong></td><td>Markets aggregate views into a forward-looking price</td><td>Futures curve signals expected future prices</td></tr>
+<tr><td><strong>Efficiency</strong></td><td>Cheaper/faster exposure than trading the underlying</td><td>One index future vs buying 50 stocks</td></tr>
+</table>
+
+<h2 class="sec">1.9 Risks Involved</h2>
+<ul>
+<li><strong>Market risk</strong> — prices move against you.</li>
+<li><strong>Leverage risk</strong> — small adverse moves cause large losses relative to capital; you can lose more than your initial margin.</li>
+<li><strong>Liquidity risk</strong> — you can't exit at a fair price because too few are trading.</li>
+<li><strong>Counterparty risk</strong> — the other side defaults (largely neutralised on exchanges by the clearing house).</li>
+<li><strong>Volatility risk</strong> — sudden spikes in volatility can blow through stop-losses.</li>
+<li><strong>Operational/model risk</strong> — a system error or a flawed model.</li>
+<li><strong>Psychological risk</strong> — fear and greed causing undisciplined decisions (exactly what TradeLab AI measures!).</li>
+</ul>
+<div class="box tip"><span class="bt">Tie-in to your project</span>
+When asked &ldquo;what are the risks in trading derivatives?&rdquo;, you can add: &ldquo;Beyond market and leverage risk, there's <em>behavioural</em> risk — which is precisely why I built the AI evaluation engine in TradeLab AI to score emotional bias and discipline, not just P&amp;L.&rdquo; That single sentence separates you from every rote answer.</div>
+
+<h2 class="sec">1.10 Essential Financial Terminology (Glossary)</h2>
+<table>
+<tr><th>Term</th><th>One-line meaning</th></tr>
+<tr><td>Bull / Bear market</td><td>Sustained rising / falling market.</td></tr>
+<tr><td>Long / Short</td><td>Position that profits from a rise / fall.</td></tr>
+<tr><td>Liquidity</td><td>How easily you can buy/sell without moving the price.</td></tr>
+<tr><td>Volatility</td><td>How much/how fast prices move (dispersion of returns).</td></tr>
+<tr><td>Bid / Ask (spread)</td><td>Best buy price / best sell price; the gap is the spread.</td></tr>
+<tr><td>Margin</td><td>Collateral posted to hold a leveraged position.</td></tr>
+<tr><td>Leverage</td><td>Using borrowed exposure to amplify position size.</td></tr>
+<tr><td>Hedge</td><td>A position taken to offset another risk.</td></tr>
+<tr><td>Arbitrage</td><td>Risk-free profit from the same asset priced differently.</td></tr>
+<tr><td>Basis</td><td>Difference between spot price and futures price.</td></tr>
+<tr><td>Contango / Backwardation</td><td>Futures priced above / below expected spot.</td></tr>
+<tr><td>Open interest</td><td>Total number of outstanding (unclosed) contracts.</td></tr>
+<tr><td>Tick size</td><td>Minimum allowed price increment.</td></tr>
+<tr><td>Yield</td><td>Return on a bond, inversely related to its price.</td></tr>
+<tr><td>Spread trade</td><td>Simultaneous long/short in related contracts (relative value).</td></tr>
+<tr><td>Slippage</td><td>Difference between expected and executed price.</td></tr>
+<tr><td>Stop-loss</td><td>A pre-set exit to cap losses.</td></tr>
+<tr><td>P&amp;L</td><td>Profit and loss.</td></tr>
+</table>
+<div class="box"><span class="bt">Study tip</span> Cover the right column and recite the meaning from the term, then reverse it. In interviews you must produce these definitions in <strong>one clean sentence</strong> without hesitation.</div>
+
+
+<!-- ===================== SECTION 2 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Two</div>
+  <h1>The Job Role, Broken Down</h1>
+  <p>What a Financial Market Intern at Futures First actually does — day to day — and the exact skill stack they evaluate, with how each skill shows up in the work.</p>
+</div>
+
+<h2 class="sec">2.1 What You Will Actually Do (Daily Reality)</h2>
+<p>The internship (typically 4–6 months, with a stipend around &#8377;40,000/month and a possible <strong>Pre-Placement Offer</strong> for top performers) sits at the <strong>entry point of the research-and-trading pipeline</strong>. It blends structured classroom-style training with hands-on <strong>simulated</strong> trading — you learn on realistic scenarios before real capital is ever involved.</p>
+
+<div class="flow">
+<span class="step"><strong>A representative day</strong></span>
+<span class="step"><span class="arrow">1.</span> <strong>Pre-market:</strong> Read overnight global news — US Fed commentary, economic data releases, bond-yield moves, major geopolitical headlines. Note what changed and form a view on likely market sentiment.</span>
+<span class="step"><span class="arrow">2.</span> <strong>Market watch:</strong> Monitor assigned instruments (e.g. interest-rate/bond futures, index futures) on the trading platform. Observe how price reacts to news and order flow.</span>
+<span class="step"><span class="arrow">3.</span> <strong>Hypothesis &amp; simulation:</strong> Form a testable idea (&ldquo;if X data prints high, this contract should move Y&rdquo;), then place simulated trades to test it, with defined risk.</span>
+<span class="step"><span class="arrow">4.</span> <strong>Review &amp; journal:</strong> Analyse each decision — was the reasoning sound? Was risk sized correctly? Did emotion creep in? Log lessons.</span>
+<span class="step"><span class="arrow">5.</span> <strong>Training &amp; mentoring:</strong> Sessions on technical/fundamental analysis, product mechanics, and feedback from senior traders.</span>
+</div>
+
+<div class="box gold"><span class="bt">Why you are unusually well-prepared for this day</span>
+Steps 3 and 4 are <strong>literally the loop you engineered in TradeLab AI</strong>: present a market scenario → make a Buy/Sell/Wait decision under uncertainty → get evaluated on decision quality, risk management, reasoning and emotional bias → learn. You didn't just study this loop; you built the machine that runs it. Say this in the interview.</div>
+
+<h2 class="sec">2.2 The Skill Stack — and How Each Skill Is Used</h2>
+<table class="cmp">
+<tr><th>Skill</th><th>What it means here</th><th>How it's used on the job</th><th>Your evidence</th></tr>
+<tr><td><strong>Technical skills</strong></td><td>Comfort with data, spreadsheets, basic scripting/analysis tools, trading platforms</td><td>Pull &amp; clean market data, build quick analyses, automate repetitive checks</td><td>Python, SQL, Excel, n8n automation, APIs</td></tr>
+<tr><td><strong>Analytical skills</strong></td><td>Breaking a messy situation into cause &amp; effect</td><td>Turn a news event into an expected price reaction</td><td>GATE aptitude 13.69/15; data-analysis skills</td></tr>
+<tr><td><strong>Quantitative / mental math</strong></td><td>Fast, accurate arithmetic and estimation</td><td>Size positions, compute P&amp;L, spot mispricings in seconds</td><td>GATE-level quant; Prob &amp; Stats</td></tr>
+<tr><td><strong>Communication</strong></td><td>Explaining a view crisply and defending it</td><td>Justify trades to mentors; absorb feedback</td><td>Project storytelling; hackathon teamwork</td></tr>
+<tr><td><strong>Research</strong></td><td>Independently digging for patterns/edges</td><td>Develop and test new strategy ideas</td><td>Built an AI research/eval engine in TradeLab AI</td></tr>
+<tr><td><strong>Decision-making</strong></td><td>Choosing under incomplete information &amp; time pressure</td><td>Buy/Sell/Wait with defined risk, repeatedly</td><td>The exact primitive of TradeLab AI</td></tr>
+<tr><td><strong>Pattern recognition</strong></td><td>Seeing recurring structures in price/data</td><td>Spot setups, regime shifts, anomalies</td><td>YOLO/Computer Vision + the &ldquo;pattern recognition&rdquo; skill score you designed</td></tr>
+<tr><td><strong>Risk management</strong></td><td>Controlling downside; sizing; stops</td><td>Protect capital; survive to trade again</td><td>Risk-management scoring in your simulator</td></tr>
+<tr><td><strong>Market psychology</strong></td><td>Understanding fear/greed &amp; crowd behaviour</td><td>Avoid herd traps; read sentiment extremes</td><td>&ldquo;Emotional bias&rdquo; evaluation you implemented</td></tr>
+<tr><td><strong>Sentiment analysis</strong></td><td>Gauging the market's mood from news/flow</td><td>Anticipate reactions to data/headlines</td><td>Integrated financial news into TradeLab AI</td></tr>
+<tr><td><strong>Technical analysis (TA)</strong></td><td>Reading charts, levels, indicators</td><td>Time entries/exits; define invalidation levels</td><td>Candlestick charts, TradingView in your app</td></tr>
+<tr><td><strong>Fundamental analysis (FA)</strong></td><td>Valuing based on economics/data</td><td>Understand <em>why</em> a market should move</td><td>News + macro context in your scenarios</td></tr>
+</table>
+
+<h2 class="sec">2.3 Technical vs Fundamental vs Sentiment — Know the Difference</h2>
+<table class="cmp">
+<tr><th></th><th>Fundamental Analysis</th><th>Technical Analysis</th><th>Sentiment Analysis</th></tr>
+<tr><td>Core question</td><td>What is it <em>worth</em>?</td><td>What is the <em>price doing</em>?</td><td>What is the <em>crowd feeling</em>?</td></tr>
+<tr><td>Inputs</td><td>GDP, inflation, rates, earnings, supply/demand</td><td>Charts, trends, support/resistance, indicators</td><td>News tone, positioning, VIX, put/call ratio</td></tr>
+<tr><td>Time horizon</td><td>Medium–long</td><td>Short–medium</td><td>Short</td></tr>
+<tr><td>Best for</td><td>Direction &amp; &ldquo;why&rdquo;</td><td>Timing &amp; levels</td><td>Extremes &amp; reversals</td></tr>
+</table>
+<div class="box tip"><span class="bt">The mature answer</span> &ldquo;They're complementary, not rival religions. Fundamentals tell me <em>what</em> should happen and <em>why</em>; technicals help me <em>time</em> it and define where I'm wrong; sentiment warns me when the crowd is over-extended. A disciplined process uses all three and sizes risk accordingly.&rdquo;</div>
+
+<h2 class="sec">2.4 What &ldquo;Good&rdquo; Looks Like in This Role</h2>
+<ul>
+<li>You lose small and often, win bigger occasionally, and <strong>never blow up</strong> — process over prediction.</li>
+<li>You can say <strong>&ldquo;I don't know&rdquo;</strong> and then reason toward a probability, rather than bluffing.</li>
+<li>You treat each decision as a <strong>bet with a probability and a payoff</strong>, not a certainty.</li>
+<li>You are <strong>coachable</strong> — feedback improves your next decision immediately.</li>
+<li>You are <strong>numerate under pressure</strong> — the arithmetic never becomes the bottleneck.</li>
+</ul>
+<div class="box warn"><span class="bt">What gets interns rejected</span>
+Slow or sloppy mental math; pretending to know finance you don't; emotional, all-or-nothing thinking; inability to explain <em>why</em> you made a decision; and treating trading like gambling rather than disciplined probability. Every one of these is screened for — directly or through the games/mock trading.</div>
+
+
+<!-- ===================== SECTION 3 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Three</div>
+  <h1>Resume-Based Questions (Every Line)</h1>
+  <p>Read line by line off your actual resume. Each question includes why the interviewer asks it, an ideal answer written in your voice, common mistakes, and the follow-ups they will fire back.</p>
+</div>
+
+<h2 class="sec">3.0 Your Resume, As They Will Read It</h2>
+<div class="box"><span class="bt">The interviewer's first 30 seconds</span>
+An ECE student from CCET, 2023–27, CGPA 7.37 — but <strong>GATE CSE qualified with a standout aptitude score</strong>, an AI-automation internship, and — critically — a <strong>trading-decision simulator</strong> as the flagship project. Their instant reaction: &ldquo;This person isn't a finance kid, but they're clearly quantitative, they build things, and they've <em>chosen</em> to build something about trading. Why? Let's find out.&rdquo; <strong>The &ldquo;why markets?&rdquo; question is inevitable — Section 3.2 is the most important page in this handbook.</strong></div>
+
+<div class="box gold"><span class="bt">Your one-line positioning statement (memorise, use everywhere)</span>
+&ldquo;I'm a GATE-qualified engineer who thinks in numbers and probabilities, and I've been pulled toward markets strongly enough that I built an AI trading-decision simulator to study how people make good and bad decisions under uncertainty. Futures First is where that quantitative-plus-markets interest becomes a craft.&rdquo;</div>
+
+<h2 class="sec">3.1 &ldquo;Tell me about yourself.&rdquo;</h2>
+<div class="qcard">
+<div class="q"><span class="qn">Q1.</span>Walk me through your background.</div>
+<span class="lbl why">Why they ask</span>
+<p>To hear a <strong>structured, 60–90 second narrative</strong> and see whether you can connect an ECE degree to a markets role coherently. They're testing communication and self-awareness, not your life story.</p>
+<span class="lbl ans">Ideal answer (your voice)</span>
+<p>&ldquo;I'm Rahul, a final-stage Electronics &amp; Communication Engineering student at CCET Chandigarh. Two threads define me. First, I'm strongly quantitative — I qualified GATE in CS with an aptitude score of 13.69 out of 15, and I enjoy probability, data and fast problem-solving. Second, I build things: I interned in AI automation, and my main project, TradeLab AI, is a trading-decision simulator that puts a user in realistic market scenarios and uses an AI engine to evaluate their decision quality, risk management and emotional bias. Building it is what turned a casual interest in markets into a serious one. I'm drawn to Futures First because it's exactly the intersection I keep gravitating to — rigorous quantitative thinking applied to real derivatives markets.&rdquo;</p>
+<span class="lbl mist">Common mistakes</span>
+<ul><li>Reciting your resume chronologically with no theme.</li><li>Spending 3 minutes on your school life.</li><li>Not mentioning markets/trading at all — a wasted opportunity given TradeLab AI.</li></ul>
+<span class="lbl follow">Follow-ups</span>
+<ul><li>&ldquo;You said quantitative — give me a number that describes you.&rdquo; (Have GATE aptitude ready.)</li><li>&ldquo;Why not a core software or electronics job?&rdquo;</li></ul>
+</div>
+
+<h2 class="sec">3.2 The Pivot: ECE / CS &rarr; Financial Markets (CRITICAL)</h2>
+<div class="qcard">
+<div class="q"><span class="qn">Q2.</span>You're an Electronics engineer with a CS aptitude. Why finance? Why trading? <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl why">Why they ask</span>
+<p>This is <strong>the</strong> make-or-break question for any non-finance candidate. They're checking the interest is <em>genuine and thought-through</em>, not &ldquo;I heard the stipend is good.&rdquo; A weak answer here ends the interview mentally, even if they're polite.</p>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;My degree is in ECE, but what I actually love is the <em>type of thinking</em> — decisions under uncertainty, probability, and fast pattern recognition. Markets are the purest arena for that: every price is a live bet on the future, scored instantly and objectively. I didn't just read about this; I built TradeLab AI to study it — how a person weighs risk and reward, where emotion distorts a good decision. Doing that made me realise I'd rather do this than debug embedded circuits. Futures First is attractive specifically because it's a <em>proprietary</em> firm — the emphasis is on quantitative skill and disciplined risk-taking, which is exactly what I've been training myself in.&rdquo;</p>
+<span class="lbl mist">Common mistakes</span>
+<ul><li>&ldquo;I want a high-paying job&rdquo; / &ldquo;engineering has no jobs.&rdquo; (Instant red flag.)</li><li>Vague passion with no evidence. <em>Your evidence is TradeLab AI — always cite it.</em></li><li>Pretending you've traded for years if you haven't. Don't. See the warning below.</li></ul>
+<span class="lbl follow">Follow-ups</span>
+<ul><li>&ldquo;Do you trade with your own money? What's your track record?&rdquo;</li><li>&ldquo;If you love decision-making, why not product management or consulting?&rdquo;</li><li>&ldquo;What have you read about markets recently?&rdquo; (Have a real answer — see Section 12.)</li></ul>
+<div class="box warn"><span class="bt">Honesty guardrail</span> If you have <em>not</em> actively traded real money, say so plainly: &ldquo;I've traded in simulation and paper environments — including the one I built — rather than with significant real capital, because I wanted to learn the discipline before the stakes.&rdquo; This is a <em>stronger</em> answer than a fake track record, and it aligns perfectly with a firm that trains you on simulators first.</div>
+</div>
+
+<h2 class="sec">3.3 Education: CCET, CGPA 7.37, ECE</h2>
+<div class="qcard">
+<div class="q"><span class="qn">Q3.</span>Your CGPA is 7.37. Walk me through that.</div>
+<span class="lbl why">Why they ask</span>
+<p>To see if you're defensive or self-aware, and whether you can frame data honestly. It's not disqualifying — your GATE result and projects matter more — but ducking it looks bad.</p>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;It's a fair, middle-of-the-pack GPA. I'll be honest: I invested disproportionately in things that compounded — my GATE preparation, where I scored strongly on aptitude, and building real projects like TradeLab AI end-to-end. Those taught me more about the thinking this role needs than a few extra GPA points would have. My Class X was 91.8% and XII 82%, so the raw ability is there; I chose depth in a few areas over uniform grades.&rdquo;</p>
+<span class="lbl mist">Common mistakes</span>
+<ul><li>Blaming professors/university.</li><li>Over-apologising, or lying that it's &ldquo;actually very high.&rdquo;</li></ul>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;Which subject did you do best in, and why?&rdquo; (Pick a math/probability-heavy one.)</li><li>&ldquo;Does a 7.37 predict how you'll perform here?&rdquo; → pivot to GATE + projects.</li></ul>
+</div>
+
+<div class="qcard">
+<div class="q"><span class="qn">Q4.</span>How does an ECE syllabus prepare you for trading derivatives?</div>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;More than it looks. Signal processing and communication theory are built on probability, statistics, noise vs signal, and time-series thinking — which is exactly how you separate a real market move from randomness. Control systems taught me feedback loops and stability, which map onto risk management. And the maths rigour transfers directly to the quantitative side of the role.&rdquo;</p>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;Give a concrete example of noise vs signal from your ECE coursework and map it to markets.&rdquo;</li></ul>
+</div>
+
+<h2 class="sec">3.4 Achievement: GATE CSE Qualified (Aptitude 13.69/15)</h2>
+<div class="qcard">
+<div class="q"><span class="qn">Q5.</span>You qualified GATE in CS as an ECE student — tell me about that. <span class="stars">&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl why">Why they ask</span>
+<p>This is your <strong>strongest credential for this specific firm</strong>. GATE is a hard, competitive exam; qualifying in CS from an ECE background shows breadth and self-driven mastery, and the aptitude sub-score is a direct proxy for the skill their entry test measures.</p>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;I chose to write GATE in Computer Science even though my degree is ECE, because CS aligned with where I wanted to go. I qualified, and I'm particularly proud that I scored 13.69 out of 15 on the aptitude section — that's the quantitative-and-logical-reasoning core that I know underpins trading. It's proof I can do fast, accurate reasoning under exam pressure, which is the same muscle your selection process tests.&rdquo;</p>
+<span class="lbl mist">Common mistakes</span><ul><li>Underselling it or forgetting the exact aptitude score.</li><li>Not connecting it to the role — make the aptitude-to-trading link explicit.</li></ul>
+<span class="lbl follow">Follow-ups</span>
+<ul><li>&ldquo;Great — then solve this quickly&hellip;&rdquo; (Expect an on-the-spot mental-math problem. Be ready — Section 6.)</li><li>&ldquo;What was your overall GATE score/rank?&rdquo; (You have 32.49 marks; state it plainly.)</li></ul>
+<div class="box tip"><span class="bt">Leverage move</span> Because you volunteered the aptitude score, they <em>will</em> test it live. That's good — you've steered them onto your strongest ground. Make sure your Section 6 speed is sharp so the demonstration lands.</div>
+</div>
+
+<h2 class="sec">3.5 Experience: AI Automation Intern @ D2 Automation (Jun–Jul 2025)</h2>
+<div class="qcard">
+<div class="q"><span class="qn">Q6.</span>Tell me about your internship at D2 Automation.</div>
+<span class="lbl why">Why they ask</span>
+<p>To verify real work, see how you describe technical work to a non-technical listener, and gauge initiative.</p>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;It was a focused two-month AI-automation internship. I built multi-step workflows in n8n that orchestrated LLM calls — integrating the OpenAI and Gemini APIs — to automate business processes that were previously manual. I also built a Telegram chatbot and Python scripts that handled user queries through API integrations, which removed a lot of repetitive manual work. The core lesson was designing reliable pipelines: handling errors, rate limits, and making sure automated decisions were correct before trusting them — which is a mindset that transfers to any systematic process, including trading.&rdquo;</p>
+<span class="lbl mist">Common mistakes</span><ul><li>Drowning them in tool names with no outcome.</li><li>Not quantifying impact (time saved, tasks automated).</li></ul>
+<span class="lbl follow">Follow-ups</span>
+<ul><li>&ldquo;What broke, and how did you handle failures/rate limits?&rdquo;</li><li>&ldquo;How is orchestrating an automated workflow like/unlike a systematic trading strategy?&rdquo;</li><li>&ldquo;Did you measure the impact? By how much?&rdquo;</li></ul>
+</div>
+
+<div class="qcard">
+<div class="q"><span class="qn">Q7.</span>You work with LLMs a lot. Would you trust an AI to make trading decisions?</div>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;Not blindly. LLMs are strong at synthesising information and reasoning over text, but they hallucinate and don't inherently understand probability or tail risk. That's exactly why, in TradeLab AI, I used the AI to <em>evaluate and educate</em> — to critique decision quality — rather than to <em>predict prices</em>. In real trading I'd use AI/automation for research, monitoring and discipline enforcement, but keep risk limits and final judgement rule-based and human-supervised.&rdquo;</p>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;What's a hallucination and how would you guard against one in a trading context?&rdquo;</li></ul>
+</div>
+
+<h2 class="sec">3.6 Technical Skills Line (Python, SQL, DSA, OOP, Prob/Stats, GenAI, Docker, CV/YOLO)</h2>
+<div class="qcard">
+<div class="q"><span class="qn">Q8.</span>Rank your listed skills by confidence and justify the top one.</div>
+<span class="lbl why">Why they ask</span>
+<p>To catch resume padding. Anything on the page is fair game — they'll probe the weakest-looking claim.</p>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;Most confident: Python and problem-solving — I use them daily across projects and automation. Then SQL and probability/statistics, which I've applied in data analysis. Generative-AI skills — prompt engineering, RAG, agentic workflows — I used heavily at D2 Automation and in TradeLab AI's evaluation engine. Computer Vision/YOLO and Docker I'm competent in but use situationally. I'd rather tell you exactly where I'm strong than claim uniform expertise.&rdquo;</p>
+<span class="lbl mist">Common mistakes</span><ul><li>Claiming everything is a 10/10 — then failing a basic probe.</li><li>Listing &ldquo;Prob &amp; Statistics&rdquo; and then fumbling Bayes or expected value.</li></ul>
+<span class="lbl follow">Follow-ups (be ready for each)</span>
+<ul><li>Python: &ldquo;Difference between a list and a tuple? What's a generator?&rdquo;</li><li>SQL: &ldquo;Write a query for the 2nd-highest value.&rdquo;</li><li>Prob/Stats: &ldquo;Expected value of a fair die? What's conditional probability?&rdquo; (Section 6/7)</li><li>RAG: &ldquo;Explain RAG in one sentence and why it reduces hallucination.&rdquo;</li></ul>
+</div>
+
+<div class="qcard">
+<div class="q"><span class="qn">Q9.</span>You list &ldquo;Pattern Recognition&rdquo; and &ldquo;Decision Making&rdquo; as skills. Prove it.</div>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;Concretely: in TradeLab AI I designed skill-scores for pattern recognition, discipline and risk management — which forced me to define, operationally, what a good pattern-based decision looks like. And with computer vision/YOLO I've literally trained models to recognise patterns in images. Decision-making I can demonstrate right now if you'd like to give me a scenario.&rdquo; <em>(Inviting a live test signals confidence.)</em></p>
+</div>
+
+<h2 class="sec">3.7 Certifications</h2>
+<div class="qcard">
+<div class="q"><span class="qn">Q10.</span>Your certifications are mostly Udemy (Python, Full-Stack GenAI, Web Dev) plus a drone bootcamp. What did you actually take away?</div>
+<span class="lbl why">Why they ask</span>
+<p>To distinguish &ldquo;collector of certificates&rdquo; from someone who applied the learning.</p>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;I treat courses as scaffolding for building. The 100 Days of Python course gave me the fluency I used in my automation scripts; the Full-Stack Generative &amp; Agentic AI course directly enabled the AI engine in TradeLab AI and my RAG/agentic work at D2; the Web Dev course is why I could build both projects full-stack. The DEMA drone bootcamp at NIT Jalandhar was hands-on embedded/UAV work — useful for CV/YOLO and for working under hardware constraints. I list them because I <em>used</em> each one, not to pad the page.&rdquo;</p>
+<span class="lbl mist">Common mistakes</span><ul><li>Listing courses you can't discuss.</li><li>No link between the cert and something you built.</li></ul>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;What is agentic AI, in your own words?&rdquo;</li><li>&ldquo;The drone cert seems unrelated to trading — why mention it?&rdquo; → resilience, hands-on learning, breadth.</li></ul>
+</div>
+
+<h2 class="sec">3.8 Extra-Curriculars: Robonox, Drone Expo, Hackfinity 2025, Chess, Astronomy</h2>
+<div class="qcard">
+<div class="q"><span class="qn">Q11.</span>You play chess and list it on your resume. How does that relate to trading? <span class="stars">&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl why">Why they ask</span>
+<p>Chess is a <strong>gift of a question</strong> for a trading interview — they're inviting you to show strategic, probabilistic, calm-under-pressure thinking. Do not waste it.</p>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;Chess trained exactly the habits trading rewards: thinking in terms of the opponent's likely responses, calculating a few moves ahead under a clock, and — most importantly — cutting losses. A good chess player doesn't get emotionally attached to a piece; if the position changed, you adapt the plan. That's the same discipline as respecting a stop-loss instead of hoping a losing trade comes back. Both are about making the best probabilistic decision with incomplete information, then managing risk.&rdquo;</p>
+<span class="lbl mist">Common mistakes</span><ul><li>&ldquo;It's just a hobby.&rdquo; — throwing away a perfect analogy.</li></ul>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;When do you resign a lost game? When do you exit a losing trade?&rdquo;</li><li>&ldquo;Aggressive or positional player? Which trading style does that suggest?&rdquo;</li></ul>
+</div>
+
+<div class="qcard">
+<div class="q"><span class="qn">Q12.</span>Tell me about Hackfinity 2025 and the Robonox robotics club.</div>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;Hackfinity was a two-member hackathon — intense time pressure, dividing work, building something demoable fast, and making trade-off decisions on the fly. Robonox is CCET's robotics club, where I've worked hands-on with hardware and teams. Both are about performing under pressure with a small team and limited time — which is the daily texture of a trading floor.&rdquo;</p>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;A 2-person team — what happened when you disagreed?&rdquo; (Have a STAR story — Section 9.)</li></ul>
+</div>
+
+<div class="qcard">
+<div class="q"><span class="qn">Q13.</span>Space science and astronomy — why?</div>
+<span class="lbl ans">Ideal answer</span>
+<p>&ldquo;Genuine curiosity, and it's another domain built on data, scale and probability — from orbital mechanics to interpreting noisy signals. It's the same instinct that pulls me toward markets: I like systems where careful reasoning about uncertainty pays off.&rdquo;</p>
+</div>
+
+<h2 class="sec">3.9 Rapid-Fire Resume Probes (Have Crisp Answers Ready)</h2>
+<table>
+<tr><th>Question</th><th>Your angle in one line</th></tr>
+<tr><td>Why should we pick you over a finance/commerce graduate?</td><td>&ldquo;They know finance vocabulary; I bring quantitative firepower + I build systems + I've already engineered the decision-loop this job runs on. Vocabulary I can learn in weeks; the way I think took years.&rdquo;</td></tr>
+<tr><td>What's your biggest weakness for this role?</td><td>&ldquo;No formal finance coursework and no large real-money track record — I'm closing both gaps deliberately (reading, paper trading).&rdquo; (See Section 12.)</td></tr>
+<tr><td>Are you just here because engineering placements are tough?</td><td>&ldquo;No — I chose the direction and proved it by building TradeLab AI before any interview existed.&rdquo;</td></tr>
+<tr><td>Will you leave for a software job?</td><td>&ldquo;I optimised for software-adjacent skills, but I deliberately pointed them at markets. This is the direction, not a fallback.&rdquo;</td></tr>
+<tr><td>Where do you see yourself in 3 years?</td><td>&ldquo;A trader/analyst who's earned real risk limits by proving disciplined, profitable decisions — and who uses my tech skills to build an edge.&rdquo;</td></tr>
+</table>
+
+
+<!-- ===================== SECTION 4 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Four</div>
+  <h1>Project Deep-Dive: TradeLab AI &amp; Deal Hunt</h1>
+  <p>Beginner to expert questions on both projects — architecture, database, backend, frontend, AI, security, performance, scalability, deployment, trade-offs and failure cases. Built from your resume's stated tech stack and features.</p>
+</div>
+
+<div class="box warn"><span class="bt">Before you rehearse this section</span>
+Your code was not in the repository I was given, so these questions and model answers are built from your resume's descriptions and standard architecture for that stack (React / Node / Express / PostgreSQL / TradingView Lightweight Charts / an LLM API). <strong>Verify every specific answer against what you actually built</strong> — if your implementation differs, use the <em>real</em> detail. Interviewers reward &ldquo;here's what I actually did, and here's the trade-off&rdquo; over textbook-perfect but false claims. If you can, push the code to the repo and I'll sharpen these further.</div>
+
+<h2 class="sec">4.1 TradeLab AI — Your Flagship (Expect the Most Questions Here)</h2>
+<div class="box gold"><span class="bt">30-second pitch (open with this)</span>
+&ldquo;TradeLab AI is an AI-powered <em>trading-decision simulator</em>. It replays realistic market scenarios from historical price data and financial news, and asks the user to make a Buy, Sell or Wait decision in a completely risk-free environment. The novel part is the AI evaluation engine: instead of predicting prices, it critiques the <em>quality</em> of your decision — your risk management, market reasoning, emotional bias and the alternatives you missed — and gives educational feedback. It has candlestick charts, a virtual portfolio, historical market replay, performance analytics, and gamified skill-scores for pattern recognition, discipline and risk management. Stack: React front end, Node/Express back end, PostgreSQL, TradingView Lightweight Charts, and an LLM API for the evaluation engine.&rdquo;</div>
+
+<h3>Beginner</h3>
+<div class="qcard"><div class="q"><span class="qn">Q1.</span>What problem does TradeLab AI solve, and who is it for?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;New traders lose money learning by trial and error with real capital, and most 'trading games' only score profit — not <em>why</em> a decision was good. TradeLab AI lets people practise decision-making risk-free and, crucially, get feedback on process quality: risk sizing, reasoning and emotional discipline. It's for aspiring traders and students who want deliberate practice, not gambling.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q2.</span>Why does the user only get Buy / Sell / Wait? Why not a full order-entry system?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;I deliberately reduced the action space to the core decision — direction and the discipline to <em>wait</em>. It isolates the skill being taught (judgement under uncertainty) without the noise of order types and lot sizing, and it makes the AI's evaluation cleaner and more comparable across users.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q3.</span>What is a candlestick, since your app renders them?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Each candle shows four prices for a time interval: open, high, low, close (OHLC). The body is open-to-close (green if close &gt; open, red if lower); the wicks show the high and low. I render them with TradingView Lightweight Charts from historical OHLC data.&rdquo;</p></div>
+
+<h3>Intermediate — Architecture</h3>
+<div class="qcard"><div class="q"><span class="qn">Q4.</span>Draw the architecture end to end.</div>
+<span class="lbl ans">Answer</span>
+<div class="flow">
+<span class="step"><strong>Client (React)</strong> <span class="arrow">&rarr;</span> renders candlestick charts (TradingView Lightweight Charts), scenario UI, portfolio &amp; analytics dashboards.</span>
+<span class="step"><span class="arrow">&darr;</span> REST/JSON over HTTPS</span>
+<span class="step"><strong>API server (Node + Express)</strong> <span class="arrow">&rarr;</span> auth, scenario service, decision-capture, portfolio engine, scoring, and an <strong>AI evaluation service</strong> that calls the LLM API.</span>
+<span class="step"><span class="arrow">&darr;</span></span>
+<span class="step"><strong>PostgreSQL</strong> <span class="arrow">&rarr;</span> users, scenarios, historical OHLC, news items, decisions, evaluations, portfolio state, XP/leaderboard.</span>
+<span class="step"><span class="arrow">&harr;</span> <strong>LLM API</strong> (external) for decision evaluation &amp; educational feedback.</span>
+</div>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;Where's the boundary between deterministic logic and the LLM?&rdquo; → portfolio/P&amp;L math and scoring are deterministic; only qualitative critique is LLM-generated.</li></ul>
+</div>
+
+<div class="qcard"><div class="q"><span class="qn">Q5.</span>Why PostgreSQL and not MongoDB here (you used Mongo in Deal Hunt)?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;TradeLab's data is highly relational and transactional — users, decisions, portfolio positions and P&amp;L need consistency and joins (e.g. aggregating a user's decisions into performance analytics and leaderboard ranks). Postgres gives me ACID transactions, strong typing and powerful aggregate/window queries for analytics. Deal Hunt's product documents are more heterogeneous and read-heavy, which suits a document store — so I matched the database to the data shape.&rdquo;</p>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;Give a query where a window function helped.&rdquo; → ranking users by score; running P&amp;L.</li></ul></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q6.</span>Sketch your core database schema.</div>
+<span class="lbl ans">Answer</span>
+<pre><span class="cm">-- simplified</span>
+users(id, name, email, password_hash, xp, created_at)
+scenarios(id, instrument, start_ts, end_ts, difficulty)
+ohlc(id, scenario_id FK, ts, open, high, low, close, volume)
+news(id, scenario_id FK, ts, headline, body, sentiment)
+decisions(id, user_id FK, scenario_id FK, action ENUM('BUY','SELL','WAIT'),
+          decided_at, price_at_decision, rationale_text)
+evaluations(id, decision_id FK, decision_quality, risk_score,
+            reasoning_score, emotional_bias_score, feedback_text)
+portfolio(id, user_id FK, scenario_id FK, cash, position, avg_price, realized_pnl)
+skill_scores(user_id FK, pattern_recognition, discipline, risk_mgmt, updated_at)</pre>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;How do you index <code class="inline">ohlc</code>?&rdquo; → composite index on (scenario_id, ts).</li><li>&ldquo;1-to-1 or 1-to-many between decision and evaluation?&rdquo; → 1-to-1.</li></ul></div>
+
+<h3>Intermediate — Backend &amp; Frontend</h3>
+<div class="qcard"><div class="q"><span class="qn">Q7.</span>What are your key REST endpoints?</div>
+<span class="lbl ans">Answer</span>
+<pre>POST /api/auth/register | /login
+GET  /api/scenarios            <span class="cm"># list</span>
+GET  /api/scenarios/:id        <span class="cm"># OHLC + news for replay</span>
+POST /api/scenarios/:id/decisions   <span class="cm"># {action, rationale}</span>
+GET  /api/decisions/:id/evaluation  <span class="cm"># AI feedback</span>
+GET  /api/portfolio/:userId
+GET  /api/leaderboard
+GET  /api/users/:id/analytics</pre></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q8.</span>The AI call can take seconds. How do you keep the UI responsive?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;I don't block the request thread on the model. Options I considered: (a) return the deterministic result immediately and fetch the AI feedback asynchronously with a loading state / polling; (b) stream the LLM tokens to the client; (c) queue evaluations. For a single-user demo I used async fetch with an optimistic UI; to scale I'd move evaluations to a job queue and notify via websockets.&rdquo;</p>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;What if the LLM API is down mid-session?&rdquo; → graceful degradation: store the decision, mark evaluation pending, retry with backoff.</li></ul></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q9.</span>How does &ldquo;historical market replay&rdquo; work without leaking the future?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;The server holds the full OHLC series but only exposes bars up to the current replay timestamp. The client requests the next bar(s) on a tick; the decision is captured <em>before</em> the future bars are revealed, and the price_at_decision is locked server-side so a user can't peek ahead. This 'look-ahead prevention' is essential for honest evaluation.&rdquo;</p>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;How would a cheater try to see the future, and how do you stop them?&rdquo; → never send future bars to the client; authorise each reveal server-side.</li></ul></div>
+
+<h3>Advanced — AI Engine</h3>
+<div class="qcard"><div class="q"><span class="qn">Q10.</span>How exactly does the AI evaluation engine work? What goes into the prompt? <span class="stars">&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl ans">Answer</span><p>&ldquo;For each decision I build a structured prompt containing: the market context (recent OHLC summary, relevant news/sentiment), the user's action and their written rationale, the actual outcome after the decision, and a rubric. I ask the LLM to score fixed dimensions — decision quality, risk management, market reasoning, emotional bias — and to suggest alternative strategies, returning JSON so I can store and chart it. I keep the LLM to <em>evaluation</em>, not prediction, so it can't 'cheat' by knowing outcomes I didn't give it.&rdquo;</p>
+<span class="lbl follow">Follow-ups</span>
+<ul><li>&ldquo;How do you stop the model hallucinating a fake score or ignoring the rubric?&rdquo; → constrained JSON schema, validation, low temperature, few-shot examples, reject &amp; retry on malformed output.</li><li>&ldquo;How do you keep evaluations consistent across users?&rdquo; → fixed rubric + examples + deterministic temperature; store rubric version.</li><li>&ldquo;Is this RAG?&rdquo; → the scenario/news retrieval that grounds the prompt is a retrieval-augmentation pattern; be precise about what's retrieved vs prompted.</li></ul></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q11.</span>How do you measure &ldquo;emotional bias&rdquo; from a single decision? Isn't that subjective?</div>
+<span class="lbl ans">Answer (honest)</span><p>&ldquo;It's a proxy, not ground truth. I infer it from signals: did the user chase after a big green candle (FOMO)? Did they flip decisions rapidly after a loss (revenge/tilt)? Did their rationale contradict their action? Across many decisions the pattern is more meaningful than any single one, which is why skill-scores aggregate over a session. I'd be careful not to over-claim precision — it's a coaching signal, not a diagnosis.&rdquo; <em>(Admitting the limitation is a strength.)</em></p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q12.</span>How do the gamified skill-scores (XP, leaderboard) get computed?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Deterministic formulas over stored evaluations — e.g. risk-management score rewards consistent position sizing and respecting stops; discipline rewards waiting when signal is weak; pattern recognition rewards decisions that align with recognisable setups. XP accrues from completed scenarios weighted by difficulty and quality; the leaderboard is a ranked query (window function) over cumulative XP.&rdquo;</p></div>
+
+<h3>Advanced — Security, Performance, Scale, Deployment</h3>
+<div class="qcard"><div class="q"><span class="qn">Q13.</span>Security: what are the risks and mitigations?</div>
+<span class="lbl ans">Answer</span>
+<ul>
+<li><strong>Auth:</strong> hashed passwords (bcrypt/argon2), JWT/session, HTTPS only.</li>
+<li><strong>Injection:</strong> parameterised SQL queries / ORM to prevent SQL injection.</li>
+<li><strong>Prompt injection:</strong> user rationale text goes into an LLM — I sanitise and clearly delimit user content, and never let it override the system rubric.</li>
+<li><strong>Secrets:</strong> LLM API keys in server-side env vars, never in the client.</li>
+<li><strong>Rate limiting</strong> on the AI endpoint to control cost/abuse.</li>
+<li><strong>Authorization:</strong> a user can only read their own decisions/portfolio.</li>
+</ul></div>
+<div class="qcard"><div class="q"><span class="qn">Q14.</span>Performance: charts with thousands of candles + heavy analytics. What could be slow, and how do you fix it?</div>
+<span class="lbl ans">Answer</span><ul><li>Chart data: paginate/aggregate OHLC (send only the visible window; downsample for zoomed-out views).</li><li>DB: composite index (scenario_id, ts); pre-aggregate analytics; cache leaderboard.</li><li>AI cost/latency: cache evaluations, batch, use a job queue.</li><li>Frontend: memoise chart components, avoid re-render on every tick.</li></ul></div>
+<div class="qcard"><div class="q"><span class="qn">Q15.</span>Scalability: 10 users vs 100,000. What breaks first?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;The LLM calls — on cost and rate limits — break first, not the CRUD. I'd move evaluations to an async queue with backpressure, cache identical evaluations, and consider a cheaper/distilled model or rules for common cases. Then stateless API servers behind a load balancer, read replicas for analytics, and a CDN for the static React app.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q16.</span>How is it deployed? (Docker is on your resume.)</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Containerised with Docker — separate images for the React build (served via a static host/Nginx) and the Node API, with PostgreSQL as a managed service or its own container, wired with docker-compose in dev. Env-based config, health checks, and the LLM key injected as a secret. For production I'd put it behind HTTPS with a managed Postgres and autoscaling API containers.&rdquo;</p></div>
+
+<h3>Expert — Trade-offs, Failure Cases, Future Work</h3>
+<div class="qcard"><div class="q"><span class="qn">Q17.</span>What's the biggest weakness of TradeLab AI as a <em>trading trainer</em>? <span class="stars">&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl ans">Answer (mature)</span><p>&ldquo;Historical replay has hindsight and survivorship built into the data, and no real market impact or slippage — decisions are frictionless. A user can look disciplined in simulation and still tilt with real money on the line, because the emotional stakes aren't real. So it builds <em>reasoning and process</em> habits, but it can't fully replicate the psychology of real risk. I'd narrate this honestly rather than oversell it.&rdquo;</p>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;How would you add realistic slippage and liquidity?&rdquo;</li><li>&ldquo;How do you prevent users from over-fitting to the specific historical scenarios?&rdquo; → randomise, anonymise instruments/dates.</li></ul></div>
+<div class="qcard"><div class="q"><span class="qn">Q18.</span>A production trading-simulator failure case: your LLM returns an evaluation praising a reckless decision. What now?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;That's a correctness/safety bug. Mitigations: deterministic guardrails that override the LLM when hard rules are violated (e.g. no stop, oversize position &rarr; risk score capped low regardless of LLM text); validate LLM JSON against sane bounds; log disagreements between rule-based and LLM scores for review; and A/B the rubric. The LLM should never be the sole authority on risk.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q19.</span>Top 3 future improvements, prioritised?</div>
+<span class="lbl ans">Answer</span><ol><li>Real-time / delayed live-data mode alongside replay, with slippage modelling.</li><li>Multi-asset scenarios incl. interest-rate/index futures (directly relevant to Futures First).</li><li>Cohort analytics — compare a user's discipline curve vs peers to personalise coaching.</li></ol></div>
+
+<h2 class="sec">4.2 Deal Hunt — AI-Powered Price Comparison Platform</h2>
+<div class="box gold"><span class="bt">20-second pitch</span>
+&ldquo;Deal Hunt is a full-stack price-comparison platform that aggregates product info from multiple e-commerce sources so users find the best price, discounts and offers in one place, with advanced search, filtering, sorting and category browsing. Stack: React front end, Node/Express API, MongoDB/PostgreSQL, REST APIs.&rdquo;</div>
+
+<h3>Beginner → Intermediate</h3>
+<div class="qcard"><div class="q"><span class="qn">Q20.</span>How do you aggregate product data from multiple sources?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Via source APIs where available and structured scraping otherwise, then a normalisation layer that maps different schemas to one canonical product model (title, price, currency, source, URL, timestamp). Matching the 'same' product across sources is the hard part — I use identifiers plus fuzzy title/attribute matching.&rdquo;</p>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;How do you know two listings are the same product?&rdquo; → normalization + fuzzy matching + confidence threshold.</li><li>&ldquo;How fresh is the price? Stale price is worse than none.&rdquo; → TTL, re-fetch cadence, show 'last updated'.</li></ul></div>
+<div class="qcard"><div class="q"><span class="qn">Q21.</span>Search, filter, sort at scale — how do you keep it fast?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Indexes on the fields I filter/sort by (price, category), pagination, and for text search either MongoDB text indexes or a dedicated search engine (e.g. Elasticsearch) if it grows. Cache popular queries. Avoid unbounded queries.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q22.</span>Why MongoDB <em>or</em> PostgreSQL here — which did you actually use and why?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Product listings are semi-structured and vary by source, which favours MongoDB's flexible documents and read-heavy scaling. If I needed strict relational integrity (e.g. user accounts, transactions) I'd use PostgreSQL — that's the trade-off I weighed. <em>[State which you truly used.]</em>&rdquo;</p></div>
+
+<h3>Advanced</h3>
+<div class="qcard"><div class="q"><span class="qn">Q23.</span>Scraping breaks constantly when sites change. How do you make ingestion robust?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Isolate each source behind an adapter with its own parser; validate scraped records against a schema and alert on anomaly (e.g. price = 0, sudden field loss); retry with backoff; respect robots/rate limits; and degrade gracefully — a broken source is skipped, not fatal.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q24.</span>What's the &ldquo;AI-powered&rdquo; part, honestly?</div>
+<span class="lbl ans">Answer (be precise)</span><p>&ldquo;Be specific and don't overclaim — e.g. product matching/deduplication, categorisation, or a recommendation/search-ranking component. If the AI role was light, say so: 'the AI element is X; the heavier engineering was aggregation and normalisation.' Interviewers respect precision over buzzwords.&rdquo;</p></div>
+
+<h2 class="sec">4.3 Cross-Project &amp; &ldquo;Failure&rdquo; Questions</h2>
+<div class="qcard"><div class="q"><span class="qn">Q25.</span>Which project are you prouder of, and which taught you more?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Prouder of TradeLab AI — it's original and it forced me to define fuzzy concepts like 'good decision' operationally. Deal Hunt taught me more about the unglamorous engineering: data normalisation, matching, and building something resilient to messy external sources.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q26.</span>Tell me about a bug or wrong technical decision and what you changed.</div>
+<span class="lbl ans">Answer (STAR-style, keep a real one ready)</span><p>Pick a genuine one — e.g. initially blocking on the LLM call and freezing the UI, then moving to async; or first storing OHLC in a way that leaked future bars, then locking reveals server-side. State the symptom, the diagnosis, the fix, and the lesson.</p></div>
+<div class="box tip"><span class="bt">Golden rule for project questions</span> Always end an answer with a <strong>trade-off</strong> or a <strong>limitation</strong>. &ldquo;I chose X over Y because&hellip;, and the cost of that was&hellip;&rdquo; is the single sentence pattern that makes you sound like an engineer instead of a tutorial-follower.</div>
+
+
+<!-- ===================== SECTION 5 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Five</div>
+  <h1>Finance &amp; Markets: Beginner &rarr; Interview Level</h1>
+  <p>Every core topic explained from scratch, then sharpened into the exact answer to give when asked. Learn the definitions cold — you should be able to say each in one clean sentence.</p>
+</div>
+
+<h2 class="sec">5.1 The Absolute Basics</h2>
+<div class="qcard"><div class="q"><span class="qn">Q1.</span>What is a stock/share?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;A share is a unit of ownership in a company. Owning it gives you a claim on a slice of profits (dividends) and on the company's value. Prices move as the market's view of the company's future earnings changes.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q2.</span>What is a stock index? Name the major ones.</div>
+<span class="lbl ans">Answer</span><p>&ldquo;An index tracks a basket of representative stocks to summarise a market's direction. India: <strong>Nifty 50</strong> (NSE), <strong>Sensex</strong> (BSE, 30 stocks), <strong>Bank Nifty</strong>. US: <strong>Dow Jones</strong> (30 stocks, price-weighted), <strong>S&amp;P 500</strong> (500 large caps, market-cap weighted — the key US benchmark), <strong>NASDAQ</strong> (tech-heavy).&rdquo;</p>
+<span class="lbl follow">Follow-up</span><ul><li>&ldquo;Difference between price-weighted (Dow) and market-cap-weighted (S&amp;P, Nifty)?&rdquo;</li></ul></div>
+<div class="qcard"><div class="q"><span class="qn">Q3.</span>Primary vs secondary market?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Primary = where securities are first issued (an IPO — company raises money). Secondary = where existing securities trade between investors (the exchange); the company doesn't get that money.&rdquo;</p></div>
+
+<h2 class="sec">5.2 Derivatives (Interview Depth)</h2>
+<p>Section 1 explained these from zero. Here are the crisp interview answers.</p>
+<table>
+<tr><th>Question</th><th>One-sentence answer</th></tr>
+<tr><td>What is a derivative?</td><td>A contract whose value derives from an underlying asset, rate or index.</td></tr>
+<tr><td>Futures vs forwards?</td><td>Futures are standardised, exchange-traded and clearing-house-guaranteed with daily mark-to-market; forwards are private, customisable and carry counterparty risk.</td></tr>
+<tr><td>Futures vs options?</td><td>A future is an obligation for both sides; an option is a right (not obligation) for the buyer, who pays a premium.</td></tr>
+<tr><td>Call vs put?</td><td>Call = right to buy (bullish); put = right to sell (bearish).</td></tr>
+<tr><td>Who bears unlimited risk in options?</td><td>The option <em>seller/writer</em> (esp. a naked call); the buyer's loss is capped at the premium.</td></tr>
+<tr><td>What is a swap?</td><td>An agreement to exchange cash-flow streams, e.g. fixed-for-floating interest.</td></tr>
+<tr><td>What is open interest?</td><td>The total number of outstanding contracts; rising OI + rising price suggests a strengthening trend.</td></tr>
+</table>
+<div class="qcard"><div class="q"><span class="qn">Q4.</span>Why would anyone <em>sell</em> an option given &ldquo;unlimited&rdquo; risk?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Because time decay is on the seller's side — most options expire worthless, so sellers collect premium repeatedly, like an insurer. They accept rare large losses in exchange for frequent small gains, and they hedge (e.g. delta-hedge) to control the tail.&rdquo;</p></div>
+
+<h2 class="sec">5.3 Margin, Leverage, Volatility, Liquidity</h2>
+<div class="qcard"><div class="q"><span class="qn">Q5.</span>Explain margin and leverage — and the danger.</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Margin is the collateral you post to hold a leveraged position; leverage is controlling a large exposure with small capital. If margin is 10%, you have 10&times; leverage — a 5% adverse move wipes out half your capital. Leverage amplifies both returns and losses, which is why risk management is everything.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q6.</span>What is volatility, and is high volatility good or bad?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Volatility measures how much and how fast prices move — the dispersion of returns. It's neither good nor bad inherently: it's opportunity <em>and</em> risk. Higher volatility raises option premiums (Vega) and widens the range of outcomes, so it demands smaller position sizing. The VIX is the market's expected volatility — the 'fear gauge'.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q7.</span>What is liquidity and why do prop firms trade the most liquid products?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Liquidity is how easily you can buy/sell in size without moving the price — tight bid-ask spreads and deep order books. Prop firms favour highly liquid futures because they can enter/exit quickly with low slippage and controlled cost, which is essential when you trade frequently and at scale.&rdquo;</p></div>
+
+<h2 class="sec">5.4 Bull &amp; Bear Markets, Sentiment, Psychology</h2>
+<div class="qcard"><div class="q"><span class="qn">Q8.</span>Bull vs bear market — and how do you behave differently?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;A bull market is a sustained rise driven by optimism/strong fundamentals; a bear market is a sustained fall (often cited as ~20%+ off highs) driven by pessimism. In bulls, dips tend to get bought; in bears, rallies tend to get sold. Recognising the regime changes how you weight long vs short setups and how you size risk.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q9.</span>What drives market sentiment, and how do you read it? <span class="stars">&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl ans">Answer</span><p>&ldquo;Sentiment is the market's collective mood — fear vs greed. I read it from the VIX, put/call ratios, breadth, positioning data, and the <em>tone</em> of news and how price <em>reacts</em> to it. A key tell: when the market shrugs off bad news, sentiment is strong; when it can't rally on good news, it's weak. Extremes often precede reversals — peak fear near bottoms, euphoria near tops.&rdquo;</p>
+<span class="lbl follow">Follow-up</span><ul><li>&ldquo;Good news but price falls — what does that tell you?&rdquo; → the news was already priced in / positioning was too long.</li></ul></div>
+<div class="qcard"><div class="q"><span class="qn">Q10.</span>Name a few trading-psychology biases.</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Loss aversion (holding losers too long, cutting winners too early), FOMO (chasing), confirmation bias, recency bias, overconfidence after a win streak, and revenge trading after a loss. TradeLab AI's emotional-bias scoring targets exactly these — I designed signals to flag FOMO and tilt.&rdquo;</p></div>
+
+<h2 class="sec">5.5 Technical Analysis</h2>
+<div class="qcard"><div class="q"><span class="qn">Q11.</span>Support and resistance?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Support is a price level where buying tends to emerge and halt a fall; resistance is where selling tends to emerge and cap a rise. They're zones of remembered supply/demand. A broken resistance often becomes new support (role reversal).&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q12.</span>Trend lines and the idea of a trend?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;An uptrend is higher highs and higher lows; a downtrend is lower highs and lower lows. A trend line connects the swing points; a break of it can signal a change of trend. 'The trend is your friend' — until it bends.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q13.</span>Moving averages — SMA vs EMA, and the crossover signals.</div>
+<span class="lbl ans">Answer</span><p>&ldquo;A moving average smooths price to show trend direction. SMA weights all periods equally; EMA weights recent prices more, so it reacts faster. A 'golden cross' (50-day crossing above 200-day) is bullish; a 'death cross' (below) is bearish. MAs also act as dynamic support/resistance.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q14.</span>RSI — what is it and how is it read?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;The Relative Strength Index is a momentum oscillator from 0–100 (typically 14-period). Above 70 = overbought, below 30 = oversold — but in strong trends it can stay extreme. The higher-value signal is <em>divergence</em>: price makes a new high but RSI doesn't, warning of weakening momentum.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q15.</span>MACD?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Moving Average Convergence Divergence: the difference between a fast and slow EMA (e.g. 12 &amp; 26), plus a signal line (9-EMA) and a histogram. Crossovers and histogram momentum flag trend shifts. It's a trend-following momentum indicator.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q16.</span>What does volume tell you?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Volume is conviction. A breakout on high volume is more trustworthy than one on thin volume. Rising price on rising volume confirms a trend; a move on falling volume is suspect. Volume precedes price is a common maxim.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q17.</span>Name a few candlestick patterns.</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Doji (indecision), hammer / hanging man (reversal), engulfing (bullish/bearish), shooting star, and morning/evening star. They're most reliable at key support/resistance and confirmed by volume — I render candlesticks in TradeLab AI, so I've worked with these directly.&rdquo;</p></div>
+
+<h2 class="sec">5.6 Fundamental &amp; Macro Analysis</h2>
+<div class="qcard"><div class="q"><span class="qn">Q18.</span>What is fundamental analysis for an index/market?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Assessing value from underlying economics — growth (GDP), inflation, interest rates, corporate earnings, and supply/demand. For a currency or bond, macro dominates; for a stock, earnings and valuation multiples (P/E) matter.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q19.</span>Explain inflation, and how it affects markets. <span class="stars">&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl ans">Answer</span><p>&ldquo;Inflation is the rate at which the general price level rises, eroding purchasing power. High inflation usually pushes central banks to raise interest rates; higher rates lift bond yields (bond prices fall), tend to pressure equities (future earnings discounted more heavily, esp. growth stocks), and can strengthen the currency. It's the master variable that ties rates, bonds, equities and FX together.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q20.</span>What is GDP and why do markets care?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Gross Domestic Product is the total value of goods and services produced — the broadest measure of economic activity. Strong growth supports earnings and risk appetite; contraction signals recession risk. Markets react to GDP <em>surprises</em> vs expectations, not the absolute number.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q21.</span>Interest rates, the Federal Reserve and the RBI — connect the dots. <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl ans">Answer</span><p>&ldquo;Central banks (the US Fed, India's RBI) set benchmark rates to balance inflation and growth. Raising rates cools inflation but slows growth; cutting does the opposite. Because Futures First trades interest-rate and bond futures heavily, this is central: a hawkish Fed (rates up) &rarr; bond prices down, yields up, often equities under pressure and the dollar stronger. Traders position ahead of, and react to, these decisions and the language ('dovish'/'hawkish') around them.&rdquo;</p>
+<span class="lbl follow">Follow-ups</span><ul><li>&ldquo;Hawkish vs dovish?&rdquo; → hawkish = leaning to tighten/raise; dovish = leaning to ease/cut.</li><li>&ldquo;What's the repo rate?&rdquo; → RBI's key policy rate at which it lends to banks.</li></ul></div>
+<div class="qcard"><div class="q"><span class="qn">Q22.</span>Key economic indicators to watch?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Inflation prints (CPI/WPI), central-bank rate decisions and minutes, GDP, employment (US Non-Farm Payrolls is huge), PMI, and for commodities, inventory/supply data. Markets move on the <em>gap</em> between actual and expected.&rdquo;</p></div>
+
+<h2 class="sec">5.7 Key Markets &amp; Instruments (Quick Facts)</h2>
+<table>
+<tr><th>Instrument</th><th>What to know in one line</th></tr>
+<tr><td><strong>Nifty 50 / Bank Nifty</strong></td><td>India's benchmark index / banking index; among the most traded index derivatives globally.</td></tr>
+<tr><td><strong>Sensex</strong></td><td>BSE's 30-stock benchmark.</td></tr>
+<tr><td><strong>Dow / S&amp;P 500 / NASDAQ</strong></td><td>US benchmarks; S&amp;P 500 is <em>the</em> global risk barometer; NASDAQ is tech-heavy.</td></tr>
+<tr><td><strong>Crude oil</strong></td><td>Driven by supply/demand, OPEC+, geopolitics, inventories; WTI (US) &amp; Brent (global).</td></tr>
+<tr><td><strong>Gold</strong></td><td>Safe-haven; rises with fear, falling real yields, weaker dollar.</td></tr>
+<tr><td><strong>USD/INR</strong></td><td>Rupee vs dollar; driven by rate differentials, oil imports, capital flows, RBI intervention.</td></tr>
+<tr><td><strong>US Treasuries / Bunds</strong></td><td>Government bonds; benchmark for interest-rate futures — yields move inverse to price.</td></tr>
+<tr><td><strong>VIX</strong></td><td>Expected 30-day volatility of the S&amp;P 500; the 'fear index'.</td></tr>
+</table>
+<div class="box tip"><span class="bt">Homework that wins the interview</span> The day before, know: the latest Fed and RBI rate decision (and tone), where crude and gold are roughly trading, the USD/INR level, and one big market story from the past week. See Section 12 for the daily-reading routine.</div>
+
+<h2 class="sec">5.8 Risk Management &amp; Position Sizing</h2>
+<div class="qcard"><div class="q"><span class="qn">Q23.</span>What is risk management in trading, in practice? <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl ans">Answer</span><p>&ldquo;It's the set of rules that keep you in the game: risking only a small fixed % of capital per trade, using stop-losses, sizing positions to a defined risk, diversifying, and respecting a maximum drawdown. The goal is asymmetric outcomes — small controlled losses, larger wins — and above all <em>never blowing up</em>. Survival first, profit second.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q24.</span>What is position sizing? Give the logic.</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Deciding how much to trade based on how much you're willing to lose if wrong. If I risk 1% of a &#8377;1,00,000 account (&#8377;1,000) and my stop is &#8377;20 away, I trade 50 units. Sizing is derived from risk and stop distance — not from how confident I feel. This decouples emotion from exposure.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q25.</span>What is the risk-reward ratio, and why does win-rate alone mislead?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Risk-reward compares potential loss to potential gain (e.g. risk 1 to make 2 = 1:2). You can be profitable winning only 40% of the time if your winners are twice your losers. That's why <em>expectancy</em> — win% &times; avg win &minus; loss% &times; avg loss — matters more than win-rate.&rdquo;</p></div>
+<div class="box gold"><span class="bt">Your differentiator</span> Whenever risk comes up, connect it to TradeLab AI: &ldquo;I care about this enough that I built a scoring system that rewards small, consistent risk and penalises oversized, undisciplined bets — regardless of whether the trade happened to win.&rdquo;</div>
+
+<h2 class="sec">5.9 Arbitrage, Spreads &amp; Market Structure (Bonus Depth)</h2>
+<table>
+<tr><th>Concept</th><th>Answer</th></tr>
+<tr><td>Arbitrage</td><td>Simultaneously buying and selling equivalent assets to lock a risk-free profit from a price gap; competition makes such gaps tiny and short-lived.</td></tr>
+<tr><td>Spread / relative-value trade</td><td>Long one contract, short a related one, betting the <em>relationship</em> mean-reverts — lower risk than outright direction; core to prop trading.</td></tr>
+<tr><td>Contango vs backwardation</td><td>Contango: futures above spot (normal for storable goods); backwardation: futures below spot (often supply stress).</td></tr>
+<tr><td>Basis</td><td>Spot minus futures price; converges to zero at expiry.</td></tr>
+<tr><td>Bid-ask spread</td><td>The market-maker's compensation and a liquidity gauge; tighter = more liquid.</td></tr>
+</table>
+
+
+<!-- ===================== SECTION 6 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Six</div>
+  <h1>Quantitative Aptitude (With Full Solutions)</h1>
+  <p>This is the real filter at Futures First — roughly 40+ questions in a tight time window (quick math, P&amp;L, ratio, probability, DI). Your GATE aptitude score proves you can do this. This section rebuilds the <em>speed</em>.</p>
+</div>
+
+<div class="box warn"><span class="bt">The format you're training for</span>
+Reported Futures First rounds: <strong>~40–43 quick MCQs in 10–40 minutes</strong> — arithmetic, profit &amp; loss, ratio &amp; proportion, mensuration, statistics, probability, data interpretation, and pure mental-math speed drills. Some rounds are <strong>game-like</strong>: points for correct answers, negatives or time-pressure for wrong ones, sometimes in a team. <strong>Speed and accuracy under a clock is the skill — not exotic topics.</strong></div>
+
+<h2 class="sec">6.1 Mental-Math Speed Toolkit (Learn These First)</h2>
+<table>
+<tr><th>Trick</th><th>Method</th><th>Example</th></tr>
+<tr><td>&times; 5</td><td>&times;10 then halve</td><td>68&times;5 = 680/2 = 340</td></tr>
+<tr><td>&times; 11 (2-digit)</td><td>Split, add the digits in the middle</td><td>53&times;11 = 5_(5+3)_3 = 583</td></tr>
+<tr><td>&times; 25</td><td>&times;100 then /4</td><td>36&times;25 = 3600/4 = 900</td></tr>
+<tr><td>Squares near 50</td><td>(50+n)&sup2; = 2500 + 100n + n&sup2;</td><td>53&sup2; = 2500+300+9 = 2809</td></tr>
+<tr><td>a&sup2;&minus;b&sup2;</td><td>(a+b)(a&minus;b)</td><td>84&sup2;&minus;16&sup2; = 100&times;68 = 6800</td></tr>
+<tr><td>% shortcut</td><td>x% of y = y% of x</td><td>18% of 50 = 50% of 18 = 9</td></tr>
+<tr><td>Fraction &rarr; %</td><td>Memorise 1/6=16.67, 1/7&asymp;14.28, 1/8=12.5, 1/9&asymp;11.11, 1/11&asymp;9.09, 1/12&asymp;8.33</td><td>5/8 = 62.5%</td></tr>
+<tr><td>Divisibility by 9</td><td>Digit sum divisible by 9</td><td>2718 &rarr; 2+7+1+8=18 &check;</td></tr>
+</table>
+<div class="box tip"><span class="bt">Daily drill (do this every day until the test)</span> 10 minutes: multiplication tables to 25, squares to 30, cubes to 15, and fraction-to-percent conversions. Then a timed set of 30 mixed questions. Track your accuracy <em>and</em> your seconds-per-question. Aim for ~15–20 seconds per quick-math item.</div>
+
+<h2 class="sec">6.2 Percentages</h2>
+<div class="qcard"><div class="q"><span class="qn">Q1.</span>A price rises 20% then falls 20%. Net change?</div>
+<span class="lbl ans">Solution</span><p>Not zero. 100 &rarr; 120 &rarr; 120&times;0.8 = 96 &rarr; <strong>net &minus;4%</strong>. Shortcut for successive changes: a+b+ab/100 = 20&minus;20&minus;400/100 = <strong>&minus;4%</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q2.</span>If A is 25% more than B, B is what % less than A?</div>
+<span class="lbl ans">Solution</span><p>A=1.25B. B is (0.25/1.25)=20% less than A. General: if more by x%, less by 100x/(100+x). <strong>20%</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q3.</span>Population 8000 grows 10% then 5%. Final?</div>
+<span class="lbl ans">Solution</span><p>8000&times;1.1&times;1.05 = 8800&times;1.05 = <strong>9240</strong>.</p></div>
+
+<h2 class="sec">6.3 Profit &amp; Loss</h2>
+<div class="qcard"><div class="q"><span class="qn">Q4.</span>CP &#8377;800, sold at &#8377;1000. Profit %?</div>
+<span class="lbl ans">Solution</span><p>Profit 200 on 800 = 200/800 = <strong>25%</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q5.</span>Two items sold at &#8377;990 each; one at 10% profit, other at 10% loss. Overall?</div>
+<span class="lbl ans">Solution</span><p>Equal SP, +x%/&minus;x% &rarr; always a <strong>loss</strong> of (x/10)&sup2; = (10/10)&sup2; = <strong>1%</strong>. (CP = 990/1.1 + 990/0.9 = 900+1100 = 2000; SP=1980; loss 20/2000 = 1%.)</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q6.</span>Marked price &#8377;1200, discount 15%, still 20% profit. CP?</div>
+<span class="lbl ans">Solution</span><p>SP = 1200&times;0.85 = 1020 = 1.2&times;CP &rarr; CP = 1020/1.2 = <strong>&#8377;850</strong>.</p></div>
+
+<h2 class="sec">6.4 Ratio, Proportion &amp; Averages</h2>
+<div class="qcard"><div class="q"><span class="qn">Q7.</span>Divide &#8377;7000 among A:B:C = 2:3:5.</div>
+<span class="lbl ans">Solution</span><p>Parts=10; each part=700. A=1400, B=2100, C=<strong>3500</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q8.</span>Average of 10 numbers is 45; removing one makes it 40 (9 left). The removed number?</div>
+<span class="lbl ans">Solution</span><p>Sum=450; new sum=360; removed=<strong>90</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q9.</span>Average speed for equal distances at 40 and 60 km/h?</div>
+<span class="lbl ans">Solution</span><p>Harmonic mean = 2ab/(a+b) = 2&times;40&times;60/100 = <strong>48 km/h</strong> (not 50).</p></div>
+
+<h2 class="sec">6.5 Probability</h2>
+<div class="qcard"><div class="q"><span class="qn">Q10.</span>Two dice rolled. P(sum = 7)?</div>
+<span class="lbl ans">Solution</span><p>6 favourable /36 = <strong>1/6</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q11.</span>A bag has 4 red, 6 blue. Draw 2 without replacement. P(both red)?</div>
+<span class="lbl ans">Solution</span><p>(4/10)&times;(3/9) = 12/90 = <strong>2/15</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q12.</span>P(at least one head) in 3 coin tosses?</div>
+<span class="lbl ans">Solution</span><p>1 &minus; P(no heads) = 1 &minus; (1/2)&sup3; = <strong>7/8</strong>. ('At least one' &rarr; use the complement.)</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q13.</span>Expected value of one fair die roll?</div>
+<span class="lbl ans">Solution</span><p>(1+2+3+4+5+6)/6 = 21/6 = <strong>3.5</strong>. (Expected value = &Sigma; outcome&times;probability — a trading-relevant concept.)</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q14.</span>A trade wins &#8377;300 with probability 0.4 and loses &#8377;100 with probability 0.6. Take it?</div>
+<span class="lbl ans">Solution</span><p>EV = 0.4&times;300 &minus; 0.6&times;100 = 120 &minus; 60 = <strong>+&#8377;60</strong>. Positive expectancy &rarr; yes, size it appropriately. <em>(This is the exact reasoning the job wants.)</em></p></div>
+
+<h2 class="sec">6.6 Permutations &amp; Combinations</h2>
+<div class="qcard"><div class="q"><span class="qn">Q15.</span>Arrange the letters of &ldquo;LEVEL&rdquo;.</div>
+<span class="lbl ans">Solution</span><p>5! / (2!&times;2!) = 120/4 = <strong>30</strong> (L and E repeat twice each).</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q16.</span>Choose a committee of 3 from 8 people.</div>
+<span class="lbl ans">Solution</span><p>C(8,3) = 8&times;7&times;6/(3&times;2&times;1) = <strong>56</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q17.</span>Difference between permutation and combination?</div>
+<span class="lbl ans">Answer</span><p>Permutation = order matters (arrangements); combination = order doesn't (selections). P(n,r)=n!/(n&minus;r)!, C(n,r)=P(n,r)/r!.</p></div>
+
+<h2 class="sec">6.7 Time &amp; Work, Time-Speed-Distance</h2>
+<div class="qcard"><div class="q"><span class="qn">Q18.</span>A does a job in 12 days, B in 18. Together?</div>
+<span class="lbl ans">Solution</span><p>Rates 1/12 + 1/18 = 3/36 + 2/36 = 5/36 &rarr; <strong>36/5 = 7.2 days</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q19.</span>A train 120 m long at 72 km/h crosses a 180 m bridge in?</div>
+<span class="lbl ans">Solution</span><p>72 km/h = 20 m/s; distance = 120+180 = 300 m; time = 300/20 = <strong>15 s</strong>. (km/h&rarr;m/s: &times;5/18.)</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q20.</span>Two trains approach at 40 and 50 km/h, 180 km apart. Time to meet?</div>
+<span class="lbl ans">Solution</span><p>Relative speed 90 km/h; 180/90 = <strong>2 hours</strong>.</p></div>
+
+<h2 class="sec">6.8 Number System</h2>
+<div class="qcard"><div class="q"><span class="qn">Q21.</span>Units digit of 7<sup>2024</sup>?</div>
+<span class="lbl ans">Solution</span><p>Cycle of 7: 7,9,3,1 (length 4). 2024 mod 4 = 0 &rarr; 4th in cycle = <strong>1</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q22.</span>HCF and LCM of 12 and 18?</div>
+<span class="lbl ans">Solution</span><p>HCF=6, LCM=36. Check: HCF&times;LCM = 216 = 12&times;18. &check;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q23.</span>Remainder when 17&times;23&times;29 is divided by 10?</div>
+<span class="lbl ans">Solution</span><p>Units only: 7&times;3=21&rarr;1; 1&times;9=9. Remainder <strong>9</strong>.</p></div>
+
+<h2 class="sec">6.9 Data Interpretation (Sample Set)</h2>
+<div class="box"><span class="bt">Table: Quarterly revenue (&#8377; crore)</span>
+<table>
+<tr><th>Company</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr>
+<tr><td>Alpha</td><td>120</td><td>150</td><td>180</td><td>150</td></tr>
+<tr><td>Beta</td><td>200</td><td>180</td><td>220</td><td>200</td></tr>
+</table></div>
+<div class="qcard"><div class="q"><span class="qn">Q24.</span>Alpha's total for the year?</div><span class="lbl ans">Solution</span><p>120+150+180+150 = <strong>600</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q25.</span>Q2&rarr;Q3 % growth for Alpha?</div><span class="lbl ans">Solution</span><p>(180&minus;150)/150 = 30/150 = <strong>20%</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q26.</span>In which quarter is the gap between Beta and Alpha smallest?</div><span class="lbl ans">Solution</span><p>Gaps: 80, 30, 40, 50 &rarr; smallest in <strong>Q2</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q27.</span>Average quarterly revenue of Beta?</div><span class="lbl ans">Solution</span><p>(200+180+220+200)/4 = 800/4 = <strong>200</strong>.</p></div>
+
+<h2 class="sec">6.10 Logical / Analytical Reasoning &amp; Puzzles</h2>
+<div class="qcard"><div class="q"><span class="qn">Q28.</span>Series: 2, 6, 12, 20, 30, ?</div><span class="lbl ans">Solution</span><p>Differences 4,6,8,10 &rarr; next diff 12 &rarr; <strong>42</strong>. (n&sup2;+n pattern.)</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q29.</span>Series: 3, 6, 11, 18, 27, ?</div><span class="lbl ans">Solution</span><p>Differences 3,5,7,9 &rarr; next 11 &rarr; <strong>38</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q30.</span>Odd one out: 4, 9, 16, 25, 36, 49, 63.</div><span class="lbl ans">Solution</span><p>All perfect squares except <strong>63</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q31.</span>Coding: if CAT = 24 (3+1+20), what is DOG?</div><span class="lbl ans">Solution</span><p>D+O+G = 4+15+7 = <strong>26</strong>.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q32.</span>Classic: A bat and ball cost &#8377;110. The bat costs &#8377;100 more than the ball. Ball price?</div>
+<span class="lbl ans">Solution</span><p>Not 10. Ball = x, bat = x+100, total 2x+100=110 &rarr; x = <strong>&#8377;5</strong> (bat &#8377;105). This tests whether you slow down enough to avoid the trap — a trading trait.</p></div>
+
+<h2 class="sec">6.11 The 10 Formulae to Never Forget</h2>
+<table>
+<tr><th>#</th><th>Formula</th></tr>
+<tr><td>1</td><td>Successive % change = a + b + ab/100</td></tr>
+<tr><td>2</td><td>Equal SP, &plusmn;x% &rarr; net loss = (x/10)&sup2; %</td></tr>
+<tr><td>3</td><td>Average speed (equal distance) = 2ab/(a+b)</td></tr>
+<tr><td>4</td><td>Work: combined rate = sum of individual rates</td></tr>
+<tr><td>5</td><td>km/h &rarr; m/s: multiply by 5/18</td></tr>
+<tr><td>6</td><td>P(at least one) = 1 &minus; P(none)</td></tr>
+<tr><td>7</td><td>Expected value = &Sigma; (outcome &times; probability)</td></tr>
+<tr><td>8</td><td>C(n,r) = n! / (r!(n&minus;r)!) ; P(n,r) = n!/(n&minus;r)!</td></tr>
+<tr><td>9</td><td>SI = PRT/100 ; CA = P(1+r/100)<sup>t</sup></td></tr>
+<tr><td>10</td><td>HCF &times; LCM = product of the two numbers</td></tr>
+</table>
+<div class="box gold"><span class="bt">Interview power-move</span> When you solve a live problem, <strong>verbalise the shortcut</strong> ("equal selling price with plus-minus 10%, so it's a fixed 1% loss"). It shows you have <em>methods</em>, not just answers — exactly the pattern-recognition a trading desk prizes.</div>
+
+
+<!-- ===================== SECTION 7 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Seven</div>
+  <h1>Technical Questions (CS &amp; Programming)</h1>
+  <p>Scoped to what's on your resume — Python, SQL, DSA, OOP, DBMS, OS, networks, and the React/Node/Express stack from your projects. For a markets role these are secondary to aptitude, but you listed them, so they're fair game.</p>
+</div>
+
+<div class="box"><span class="bt">How technical this interview gets</span>
+For the <em>Financial Market</em> intern track, deep CS grilling is unlikely — expect light probes tied to your projects and skills. But because you're GATE-CS qualified and listed Python/SQL/DSA/OOP, an interviewer <em>may</em> test them to check the claims are real. Know these solidly; you don't need competitive-programming depth.</div>
+
+<h2 class="sec">7.1 Python</h2>
+<div class="qcard"><div class="q"><span class="qn">Q1.</span>List vs tuple vs set vs dict?</div>
+<span class="lbl ans">Answer</span><p>List = ordered, mutable. Tuple = ordered, immutable (usable as dict keys). Set = unordered, unique elements, fast membership. Dict = key&rarr;value hash map, average O(1) lookup.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q2.</span>What is a generator and why use one?</div>
+<span class="lbl ans">Answer</span><p>A function using <code class="inline">yield</code> that produces values lazily, one at a time, without building the whole sequence in memory — ideal for large/streaming data (e.g. streaming OHLC bars).</p>
+<pre>def bars(series):
+    for row in series:      <span class="cm"># yields lazily</span>
+        yield row</pre></div>
+<div class="qcard"><div class="q"><span class="qn">Q3.</span>Mutable default argument trap?</div>
+<span class="lbl ans">Answer</span><p><code class="inline">def f(x, acc=[])</code> reuses the same list across calls. Fix with <code class="inline">acc=None</code> then <code class="inline">acc = acc or []</code> inside.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q4.</span>Shallow vs deep copy? What's the GIL?</div>
+<span class="lbl ans">Answer</span><p>Shallow copies the outer object but shares nested references; deep copy (<code class="inline">copy.deepcopy</code>) duplicates recursively. The GIL (Global Interpreter Lock) lets only one thread execute Python bytecode at a time — so CPU-bound work needs multiprocessing, while I/O-bound work benefits from threads/async.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q5.</span>Reverse a string; check a palindrome.</div>
+<span class="lbl ans">Answer</span><pre>s[::-1]                 <span class="cm"># reverse</span>
+s == s[::-1]            <span class="cm"># palindrome check</span></pre></div>
+<div class="qcard"><div class="q"><span class="qn">Q6.</span>Count word frequency in a sentence.</div>
+<span class="lbl ans">Answer</span><pre>from collections import Counter
+Counter(sentence.lower().split())</pre></div>
+
+<h2 class="sec">7.2 SQL (High-Value — You Use It in TradeLab AI)</h2>
+<div class="qcard"><div class="q"><span class="qn">Q7.</span>Find the second-highest score. <span class="stars">&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl ans">Answer</span>
+<pre>SELECT MAX(score) FROM users
+WHERE score &lt; (SELECT MAX(score) FROM users);
+<span class="cm">-- or, generalised to Nth:</span>
+SELECT score FROM (
+  SELECT score, DENSE_RANK() OVER (ORDER BY score DESC) rk
+  FROM users) t
+WHERE rk = 2;</pre></div>
+<div class="qcard"><div class="q"><span class="qn">Q8.</span>WHERE vs HAVING? INNER vs LEFT JOIN?</div>
+<span class="lbl ans">Answer</span><p>WHERE filters rows before grouping; HAVING filters groups after aggregation. INNER JOIN keeps only matching rows; LEFT JOIN keeps all left rows, NULLs where no match.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q9.</span>Rank users by total XP (leaderboard query for TradeLab AI).</div>
+<span class="lbl ans">Answer</span>
+<pre>SELECT user_id, SUM(xp) AS total_xp,
+       RANK() OVER (ORDER BY SUM(xp) DESC) AS rank
+FROM scores GROUP BY user_id;</pre></div>
+<div class="qcard"><div class="q"><span class="qn">Q10.</span>What is an index and its trade-off?</div>
+<span class="lbl ans">Answer</span><p>An index (usually a B-tree) speeds up reads/lookups on indexed columns but slows writes and uses storage. Use composite indexes matching your query patterns — e.g. <code class="inline">(scenario_id, ts)</code> for OHLC time-range scans.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q11.</span>What are ACID properties?</div>
+<span class="lbl ans">Answer</span><p>Atomicity (all-or-nothing), Consistency (valid state to valid state), Isolation (concurrent txns don't corrupt each other), Durability (committed data survives crashes). Critical for the portfolio/P&amp;L logic in TradeLab AI.</p></div>
+
+<h2 class="sec">7.3 DBMS Concepts</h2>
+<table>
+<tr><th>Concept</th><th>One-liner</th></tr>
+<tr><td>Primary vs foreign key</td><td>PK uniquely identifies a row; FK references a PK in another table (enforces relationships).</td></tr>
+<tr><td>Normalization</td><td>Organising tables to reduce redundancy (1NF/2NF/3NF); denormalise for read speed.</td></tr>
+<tr><td>SQL vs NoSQL</td><td>SQL = relational, schema, joins, ACID (Postgres); NoSQL = flexible documents, horizontal scale (MongoDB). You used both — explain <em>why each</em>.</td></tr>
+<tr><td>Transaction</td><td>A unit of work executed atomically; commit or rollback.</td></tr>
+<tr><td>Deadlock</td><td>Two transactions each waiting on a lock the other holds; DB detects and aborts one.</td></tr>
+</table>
+
+<h2 class="sec">7.4 OOP</h2>
+<div class="qcard"><div class="q"><span class="qn">Q12.</span>Four pillars of OOP.</div>
+<span class="lbl ans">Answer</span><p><strong>Encapsulation</strong> (bundle data+methods, hide internals), <strong>Abstraction</strong> (expose essentials, hide complexity), <strong>Inheritance</strong> (reuse via parent&rarr;child), <strong>Polymorphism</strong> (one interface, many forms — method overriding/overloading).</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q13.</span>Overloading vs overriding? Abstract class vs interface?</div>
+<span class="lbl ans">Answer</span><p>Overloading = same name, different parameters (compile-time). Overriding = subclass redefines a parent method (runtime). An abstract class can have state + partial implementation; an interface (classically) is a pure contract of methods.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q14.</span>Composition vs inheritance — which do you prefer?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Favour composition ('has-a') over inheritance ('is-a') for flexibility and to avoid rigid hierarchies — e.g. TradeLab's evaluation engine composes a scorer + a feedback generator rather than inheriting a giant base class.&rdquo;</p></div>
+
+<h2 class="sec">7.5 Data Structures &amp; Algorithms</h2>
+<table>
+<tr><th>Structure</th><th>Use / complexity</th></tr>
+<tr><td>Array</td><td>O(1) index access, O(n) insert/delete in middle.</td></tr>
+<tr><td>Hash map</td><td>Avg O(1) insert/lookup; the workhorse (freq counts, caches).</td></tr>
+<tr><td>Stack / Queue</td><td>LIFO / FIFO; undo, BFS/DFS, scheduling.</td></tr>
+<tr><td>Linked list</td><td>O(1) insert/delete given node; O(n) search.</td></tr>
+<tr><td>Tree / BST</td><td>O(log n) search when balanced; heaps for priority.</td></tr>
+<tr><td>Graph</td><td>BFS/DFS; shortest path (Dijkstra).</td></tr>
+</table>
+<div class="qcard"><div class="q"><span class="qn">Q15.</span>Explain Big-O; give O(1), O(n), O(log n), O(n&sup2;) examples.</div>
+<span class="lbl ans">Answer</span><p>Big-O describes how runtime scales with input size. O(1) hash lookup; O(log n) binary search; O(n) linear scan; O(n log n) good sorts; O(n&sup2;) nested loops / bubble sort.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q16.</span>Binary search (write it).</div>
+<span class="lbl ans">Answer</span>
+<pre>def bsearch(a, x):
+    lo, hi = 0, len(a)-1
+    while lo &lt;= hi:
+        mid = (lo+hi)//2
+        if a[mid] == x: return mid
+        if a[mid] &lt; x: lo = mid+1
+        else: hi = mid-1
+    return -1   <span class="cm"># O(log n), needs sorted input</span></pre></div>
+<div class="qcard"><div class="q"><span class="qn">Q17.</span>Find duplicates in an array efficiently.</div>
+<span class="lbl ans">Answer</span><p>Use a hash set — O(n) time, O(n) space — instead of the O(n&sup2;) nested-loop approach.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q18.</span>FizzBuzz (they still ask it).</div>
+<span class="lbl ans">Answer</span>
+<pre>for i in range(1, 101):
+    print("FizzBuzz" if i%15==0 else
+          "Fizz" if i%3==0 else
+          "Buzz" if i%5==0 else i)</pre></div>
+
+<h2 class="sec">7.6 Operating Systems (Quick Hits)</h2>
+<table>
+<tr><th>Topic</th><th>One-liner</th></tr>
+<tr><td>Process vs thread</td><td>Process = independent memory space; thread = lightweight unit sharing the process's memory.</td></tr>
+<tr><td>Concurrency vs parallelism</td><td>Concurrency = managing many tasks (interleaved); parallelism = doing many at literally the same time.</td></tr>
+<tr><td>Deadlock (4 conditions)</td><td>Mutual exclusion, hold-and-wait, no preemption, circular wait.</td></tr>
+<tr><td>Paging</td><td>Virtual memory split into fixed pages mapped to physical frames.</td></tr>
+<tr><td>Mutex vs semaphore</td><td>Mutex = one owner (lock); semaphore = counter allowing N concurrent accesses.</td></tr>
+</table>
+
+<h2 class="sec">7.7 Computer Networks (Quick Hits)</h2>
+<table>
+<tr><th>Topic</th><th>One-liner</th></tr>
+<tr><td>TCP vs UDP</td><td>TCP = reliable, ordered, connection-based; UDP = fast, connectionless, no delivery guarantee (used for low-latency market data feeds).</td></tr>
+<tr><td>What happens when you type a URL</td><td>DNS resolves domain&rarr;IP; TCP+TLS handshake; HTTP request; server responds; browser renders.</td></tr>
+<tr><td>HTTP status codes</td><td>2xx success, 3xx redirect, 4xx client error (404/401/403), 5xx server error.</td></tr>
+<tr><td>HTTPS</td><td>HTTP over TLS — encryption, integrity, authentication.</td></tr>
+<tr><td>Latency vs bandwidth</td><td>Latency = delay per message; bandwidth = volume per second. In trading, <em>latency</em> is king.</td></tr>
+</table>
+<div class="box tip"><span class="bt">Markets tie-in</span> &ldquo;Latency matters enormously in trading — market-data feeds often use UDP multicast for speed, accepting occasional loss, while order entry uses reliable TCP. That trade-off between speed and reliability is a good networks answer with a trading flavour.&rdquo;</div>
+
+<h2 class="sec">7.8 React / Node / Express (Your Stack)</h2>
+<div class="qcard"><div class="q"><span class="qn">Q19.</span>What problem does React solve; what's the virtual DOM?</div>
+<span class="lbl ans">Answer</span><p>React builds UIs from reusable components with declarative state. The virtual DOM is an in-memory tree React diffs against the previous render to update only what changed, minimising expensive real-DOM operations — useful for a live-updating chart UI.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q20.</span>useState vs useEffect? Why keys in lists?</div>
+<span class="lbl ans">Answer</span><p><code class="inline">useState</code> holds component state; <code class="inline">useEffect</code> runs side-effects (data fetch, subscriptions) after render, with a dependency array controlling when. Keys give list items stable identity so React reconciles efficiently.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q21.</span>Node is single-threaded — how does it handle many requests?</div>
+<span class="lbl ans">Answer</span><p>Via a non-blocking event loop and async I/O: it offloads I/O and processes callbacks as they complete, so it handles high concurrency without a thread per request — great for I/O-bound APIs like mine.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q22.</span>What is middleware in Express?</div>
+<span class="lbl ans">Answer</span><p>Functions that run in the request/response pipeline — for auth, logging, body parsing, error handling — each calling <code class="inline">next()</code> to pass control. I'd use middleware for JWT auth and rate-limiting the AI endpoint.</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q23.</span>REST principles; GET vs POST vs PUT vs DELETE; idempotency.</div>
+<span class="lbl ans">Answer</span><p>REST = stateless resources addressed by URLs, manipulated with HTTP verbs. GET reads (safe, idempotent), POST creates, PUT replaces (idempotent), DELETE removes (idempotent). Idempotent = repeating the request yields the same state.</p></div>
+
+<h2 class="sec">7.9 System Design (Lightweight)</h2>
+<div class="qcard"><div class="q"><span class="qn">Q24.</span>Design a simple leaderboard service that scales.</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Store scores in a DB; for reads at scale, cache the top-N in Redis (a sorted set gives O(log n) rank updates and O(1) top-N reads); update asynchronously; paginate. Add read replicas if the DB is the bottleneck.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q25.</span>How would you debug a slow API endpoint?</div>
+<span class="lbl ans">Answer</span><p>&ldquo;Measure first: add timing/logs to find the slow span. Usual suspects: an unindexed DB query (check the query plan), an N+1 query pattern, a blocking external call (the LLM), or serialising too much data. Fix the biggest contributor, then re-measure. Don't optimise by guessing.&rdquo;</p></div>
+<div class="qcard"><div class="q"><span class="qn">Q26.</span>Git: difference between merge and rebase; what's a merge conflict?</div>
+<span class="lbl ans">Answer</span><p>Merge combines branches preserving history with a merge commit; rebase replays your commits on top of another branch for a linear history. A conflict happens when two branches change the same lines — Git pauses for you to resolve manually.</p></div>
+<div class="box gold"><span class="bt">Framing for a trading firm</span> When you answer any technical question, add the trading angle where natural (latency, ACID for P&amp;L, async for LLM calls). It signals you don't just code — you think about <em>systems under real-world constraints</em>, which is the trader's mindset.</div>
+
+
+<!-- ===================== SECTION 8 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Eight</div>
+  <h1>HR Questions (With Strong Sample Answers)</h1>
+  <p>The classics — answered in your voice, anchored to your real story: the ECE&rarr;markets pivot, GATE, TradeLab AI, and the discipline the role demands.</p>
+</div>
+
+<h2 class="sec">8.1 The Core HR Set</h2>
+
+<div class="qcard"><div class="q"><span class="qn">Q1.</span>Why Futures First? <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl ans">Sample answer</span><p>&ldquo;Three reasons. First, it's a <em>proprietary</em> trading firm — success is measured by quantitative skill and disciplined decision-making, not by selling to clients, and that's the meritocracy I want. Second, the focus on the world's most liquid derivatives, especially interest-rate and index futures, is intellectually the richest arena for the probabilistic thinking I enjoy. Third, the training culture — you develop people through simulation and mentoring before real capital — matches exactly how I taught myself, including building TradeLab AI. It feels less like a job I'm applying to and more like the place my last two years were pointing toward.&rdquo;</p>
+<span class="lbl mist">Avoid</span><p>Generic praise (&ldquo;great company, good growth&rdquo;) or anything about money/stipend first.</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q2.</span>Why finance / why trading (HR framing)?</div>
+<span class="lbl ans">Sample answer</span><p>&ldquo;I'm drawn to environments where clear thinking is rewarded immediately and objectively. In trading, a good decision and a bad one get scored by the market within hours — there's nowhere to hide. That fast, honest feedback loop is addictive to someone wired like me, and it's why I built a simulator around exactly that loop.&rdquo;</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q3.</span>Why should we hire you?</div>
+<span class="lbl ans">Sample answer</span><p>&ldquo;Because I bring a rare combination for an intern: proven quantitative ability (GATE-qualified, aptitude 13.69/15), the ability to build systems that create an edge, and a genuine, demonstrated interest in markets — I didn't just say I like trading, I engineered a trading-decision simulator. I'm coachable, I'm calm under pressure, and I already think in probabilities and risk. Give me the market knowledge through your training and I'll compound quickly.&rdquo;</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q4.</span>What are your strengths?</div>
+<span class="lbl ans">Sample answer</span><p>&ldquo;Quantitative speed and structured problem-solving; the ability to learn a domain fast and then <em>build</em> in it; and emotional steadiness — I don't tilt easily, which chess and simulated trading both trained. I also communicate technical ideas simply, which matters when you have to justify a decision.&rdquo;</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q5.</span>What is your greatest weakness? <span class="stars">&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl ans">Sample answer (real, not a humblebrag)</span><p>&ldquo;My honest weakness for <em>this</em> role is that I have no formal finance coursework and limited real-money trading experience — my depth so far is in simulation and self-study. I'm closing it deliberately: I read markets daily now, I'm learning the mechanics of interest-rate products, and I treat paper trading as real. I'd rather name the gap and show you my plan than pretend it isn't there.&rdquo;</p>
+<span class="lbl mist">Avoid</span><p>&ldquo;I'm a perfectionist&rdquo; / &ldquo;I work too hard.&rdquo; Interviewers have heard it a thousand times.</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q6.</span>Tell me about a failure.</div>
+<span class="lbl ans">Sample answer (STAR)</span><p>Use a real one — e.g. an early TradeLab AI design that let the client see future price bars, invalidating the whole point; or a hackathon feature you couldn't finish in time. State what went wrong, that you owned it, the fix, and the lesson (test the core assumption first / scope ruthlessly under time pressure).</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q7.</span>Biggest achievement?</div>
+<span class="lbl ans">Sample answer</span><p>&ldquo;Two I'm proud of: qualifying GATE in CS as an ECE student with a top aptitude score, which proved I can master a field outside my degree; and shipping TradeLab AI end-to-end — front end, back end, database and an AI evaluation engine — as essentially a solo build. The second taught me I can take a fuzzy idea and turn it into a working system.&rdquo;</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q8.</span>Where do you see yourself in 3–5 years?</div>
+<span class="lbl ans">Sample answer</span><p>&ldquo;I want to have earned real risk limits by consistently making disciplined, positive-expectancy decisions, and to be known as someone who blends trading judgement with the ability to build tools that give the desk an edge. Long term, a senior trader/analyst who mentors the next batch — the way I'd have been mentored here.&rdquo;</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q9.</span>How do you handle pressure / long hours?</div>
+<span class="lbl ans">Sample answer</span><p>&ldquo;I get calmer, not more frantic, under pressure — hackathons and exam settings showed me that. I manage it with process: prioritise, control what I can, and don't let one bad outcome cascade. Markets demand exactly this, and I'd rather work intensely on something I find this interesting than comfortably on something I don't.&rdquo;</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q10.</span>Salary / stipend expectations? Relocation (Kolkata/other office)?</div>
+<span class="lbl ans">Sample answer</span><p>&ldquo;The stipend is more than fair for an internship of this quality, and the learning and PPO potential matter more to me right now than the number. I'm fully open to relocating to any of your offices — Kolkata, Gurgaon, Bengaluru, Hyderabad or Jaipur — for the right opportunity.&rdquo;</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q11.</span>Are you comfortable with a performance-driven, high-accountability culture?</div>
+<span class="lbl ans">Sample answer</span><p>&ldquo;Yes — that's a feature, not a bug, for me. I want my results to speak. A place where good decisions are recognised and where feedback is direct is where I'll grow fastest.&rdquo;</p></div>
+
+<div class="qcard"><div class="q"><span class="qn">Q12.</span>Do you have any questions for us? <span class="stars">&#9733;&#9733;&#9733;&#9733;</span></div>
+<span class="lbl ans">Ask 2–3 of these</span>
+<ul>
+<li>&ldquo;What separates the interns who convert to a PPO from those who don't?&rdquo;</li>
+<li>&ldquo;Which products/desks do interns typically start on, and how is progress measured?&rdquo;</li>
+<li>&ldquo;How is the balance between rule-based systems and human discretion on the desk?&rdquo;</li>
+</ul>
+<span class="lbl mist">Never say</span><p>&ldquo;No, I think you covered everything.&rdquo; It reads as disinterest.</p></div>
+
+<!-- ===================== SECTION 9 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Nine</div>
+  <h1>100 Behavioral Questions (STAR)</h1>
+  <p>Use the STAR method: <strong>S</strong>ituation, <strong>T</strong>ask, <strong>A</strong>ction, <strong>R</strong>esult. Prepare 6–8 real stories that you can flex to answer most of these.</p>
+</div>
+
+<h2 class="sec">9.1 The STAR Method + Your Story Bank</h2>
+<div class="box"><span class="bt">STAR in one line</span> <strong>Situation</strong> (context) &rarr; <strong>Task</strong> (your responsibility) &rarr; <strong>Action</strong> (what <em>you</em> did) &rarr; <strong>Result</strong> (the outcome, ideally quantified + lesson). Spend most words on Action and Result.</div>
+<div class="box gold"><span class="bt">Build these 8 stories once — they answer 80% of the 100 questions</span>
+<ol style="margin-bottom:0;">
+<li><strong>TradeLab AI build</strong> — turning a fuzzy idea into a shipped system (initiative, ownership, complexity).</li>
+<li><strong>The look-ahead bug</strong> — a mistake you caught and fixed (failure, integrity, problem-solving).</li>
+<li><strong>D2 Automation internship</strong> — automating manual work, handling API failures (impact, reliability).</li>
+<li><strong>GATE prep as an ECE student</strong> — self-driven mastery outside your comfort zone (learning, discipline).</li>
+<li><strong>Hackfinity 2-person team</strong> — pressure, disagreement, dividing work (teamwork, conflict).</li>
+<li><strong>Robonox / drone bootcamp</strong> — hands-on, hardware constraints, collaboration.</li>
+<li><strong>Chess</strong> — a decision to cut a loss / change strategy mid-game (risk, adaptability).</li>
+<li><strong>A time you were wrong and changed your mind</strong> — coachability, ego control.</li>
+</ol></div>
+
+<h2 class="sec">9.2 The 100 Questions (Grouped)</h2>
+<h3>A. Initiative &amp; Ownership (1–12)</h3>
+<ol>
+<li>Tell me about something you built or started with no one telling you to.</li>
+<li>Describe a time you went beyond what was required.</li>
+<li>A time you saw a problem others ignored and acted.</li>
+<li>When did you take ownership of a mistake?</li>
+<li>A project you drove end-to-end.</li>
+<li>A time you taught yourself a hard skill.</li>
+<li>When did you improve a process?</li>
+<li>A goal you set for yourself and hit.</li>
+<li>A time you volunteered for the hardest part.</li>
+<li>When did you take a calculated risk?</li>
+<li>Something you're proud of that no one asked you to do.</li>
+<li>A time you turned an idea into reality despite obstacles.</li>
+</ol>
+<h3>B. Decision-Making Under Uncertainty (13–28) — most relevant</h3>
+<ol start="13">
+<li>A decision you made without full information.</li>
+<li>A time you had to choose fast under a deadline.</li>
+<li>How did you decide between two good options?</li>
+<li>A time your first instinct was wrong — what did you do?</li>
+<li>A decision you'd make differently now.</li>
+<li>When did you cut your losses on something?</li>
+<li>A time you said &ldquo;no&rdquo; or &ldquo;wait&rdquo; when others pushed to act.</li>
+<li>How do you decide when you have conflicting data?</li>
+<li>A risky choice that paid off; one that didn't.</li>
+<li>A time you relied on probability/estimation rather than certainty.</li>
+<li>When did you change a plan mid-way based on new information?</li>
+<li>A decision where emotion tried to take over — how did you manage it?</li>
+<li>How do you make decisions when you're tired or stressed?</li>
+<li>A time you bet on yourself.</li>
+<li>How do you know when you have enough information to decide?</li>
+<li>Describe balancing speed vs accuracy in a decision.</li>
+</ol>
+<h3>C. Handling Failure &amp; Resilience (29–42)</h3>
+<ol start="29">
+<li>Your biggest failure and what you learned.</li>
+<li>A time you failed publicly.</li>
+<li>How do you recover from a setback?</li>
+<li>A time you were criticised — how did you react?</li>
+<li>When did something you built break?</li>
+<li>A time you missed a target.</li>
+<li>How do you handle repeated small failures (like losing trades)?</li>
+<li>A time you had to admit you were wrong.</li>
+<li>When did you persist despite wanting to quit?</li>
+<li>A time you learned more from losing than winning.</li>
+<li>How do you stop one mistake from becoming several?</li>
+<li>A time feedback stung but helped.</li>
+<li>When did you rebuild something from scratch?</li>
+<li>How do you keep confidence after a bad run?</li>
+</ol>
+<h3>D. Teamwork &amp; Conflict (43–58)</h3>
+<ol start="43">
+<li>A conflict with a teammate and how you resolved it.</li>
+<li>A time you disagreed with a decision but committed anyway.</li>
+<li>When did you have to persuade someone?</li>
+<li>A time you covered for a struggling teammate.</li>
+<li>How did you handle a free-rider in a group?</li>
+<li>A time you gave difficult feedback.</li>
+<li>Working with someone very different from you.</li>
+<li>A time the team failed — your role in it.</li>
+<li>How do you divide work under time pressure? (Hackfinity)</li>
+<li>When did you put the team's goal above your own?</li>
+<li>A time you built consensus.</li>
+<li>Handling a dominating personality.</li>
+<li>A time you were the newest/least experienced.</li>
+<li>How do you earn trust quickly in a new team?</li>
+<li>A disagreement decided by data, not opinion.</li>
+<li>When did you apologise to a teammate?</li>
+</ol>
+<h3>E. Learning &amp; Adaptability (59–72)</h3>
+<ol start="59">
+<li>The fastest you've ever learned something.</li>
+<li>Adapting to a sudden change of plan.</li>
+<li>Learning from someone younger/less senior.</li>
+<li>A tool/tech you picked up for a project just-in-time.</li>
+<li>Stepping far outside your comfort zone (GATE CS as ECE).</li>
+<li>How do you learn a brand-new domain? (Your finance plan.)</li>
+<li>A time you unlearned a wrong assumption.</li>
+<li>Keeping up with fast-changing tech (AI/LLMs).</li>
+<li>A time curiosity led you somewhere valuable.</li>
+<li>How do you get feedback on your own blind spots?</li>
+<li>Adapting when requirements changed late.</li>
+<li>A habit you changed deliberately.</li>
+<li>Something you believed strongly then revised.</li>
+<li>How would you get up to speed on interest-rate futures in a month?</li>
+</ol>
+<h3>F. Discipline, Ethics &amp; Pressure (73–86)</h3>
+<ol start="73">
+<li>A time you followed a rule that cost you short-term.</li>
+<li>When honesty was hard but you chose it.</li>
+<li>Resisting a shortcut/temptation to cheat.</li>
+<li>Staying calm in a high-pressure moment.</li>
+<li>A time discipline beat talent.</li>
+<li>How do you handle boredom/repetition?</li>
+<li>When did you stick to a process despite a bad outcome?</li>
+<li>A time you protected long-term over short-term gain.</li>
+<li>How do you keep emotions out of important decisions?</li>
+<li>A time you were tempted to &ldquo;revenge&rdquo; after a loss.</li>
+<li>Managing competing deadlines.</li>
+<li>When did you say no to protect quality?</li>
+<li>How do you handle being evaluated constantly?</li>
+<li>A time integrity mattered more than winning.</li>
+</ol>
+<h3>G. Curiosity, Motivation &amp; Fit (87–100)</h3>
+<ol start="87">
+<li>What genuinely excites you about markets?</li>
+<li>The last thing you learned just for fun.</li>
+<li>A market/news event you found fascinating recently.</li>
+<li>Why trading over software/consulting?</li>
+<li>What would make you thrive here?</li>
+<li>What kind of feedback helps you most?</li>
+<li>How do you define success for yourself?</li>
+<li>A person who influenced your thinking and how.</li>
+<li>What do you do when you're not studying/building?</li>
+<li>How does chess/astronomy connect to how you think?</li>
+<li>What's a strong opinion you hold about decision-making?</li>
+<li>What would your teammates say is your superpower?</li>
+<li>Why should we bet on <em>your</em> potential?</li>
+<li>Where do you want to be the day this internship ends?</li>
+</ol>
+<div class="box tip"><span class="bt">Practice method</span> Pick any 15 at random, set a 90-second timer per question, and answer out loud in STAR. Record yourself once — you'll immediately hear the rambling and fix it. The goal is a calm, structured 60–90 seconds every time.</div>
+
+
+<!-- ===================== SECTION 10 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Ten</div>
+  <h1>The Stress Interview</h1>
+  <p>Now I stop being helpful. I interrupt, I doubt you, I ask &ldquo;why?&rdquo; five times, I attack your weakest claim. The goal isn't to be cruel — it's to make the real interview feel easy. Read the interviewer's lines aloud, then answer before reading the &ldquo;hold your line&rdquo; note.</p>
+</div>
+
+<h2 class="sec">10.1 How to Survive a Stress Interview</h2>
+<div class="box warn"><span class="bt">Rules of engagement</span>
+<ul style="margin-bottom:0;">
+<li><strong>Slow down.</strong> Pressure makes you talk faster; the best candidates pause, then answer.</li>
+<li><strong>Don't fold instantly.</strong> If you're right, hold your ground with reasoning. If you're wrong, concede fast and cleanly — that's a <em>plus</em> here.</li>
+<li><strong>&ldquo;I don't know&rdquo; + a reasoned estimate</strong> beats a confident bluff every time.</li>
+<li><strong>Stay warm.</strong> They're testing composure, not knowledge. A calm smile under fire scores points.</li>
+</ul></div>
+
+<h2 class="sec">10.2 The Grilling — Pivot &amp; Motivation</h2>
+<div class="qcard">
+<div class="q">&ldquo;You're an <em>electronics</em> student. Honestly, you have no business in a trading firm. Convince me you're not just here because engineering placements are bad.&rdquo;</div>
+<span class="lbl ans">Hold your line</span><p>&ldquo;Fair challenge. If placements were my motive, I'd have taken the easier software route my skills already fit. Instead I chose to build a trading-decision simulator before any interview existed — that's not what someone does to dodge a bad job market. My degree says electronics; my behaviour says markets.&rdquo;</p></div>
+<div class="qcard"><div class="q">&ldquo;A simulator. Cute. But have you ever risked a single rupee of your own money?&rdquo;</div>
+<span class="lbl ans">Hold your line</span><p>&ldquo;Not significant real capital — deliberately. I wanted to build discipline in simulation first, because I've seen people blow up learning with real money. That's precisely the philosophy behind training interns on simulators before live capital, so I don't think it's the weakness it sounds like — but I'm not going to pretend I have a live P&amp;L record I don't.&rdquo;</p>
+<div class="box"><span class="bt">Why this works</span> You refuse the bait to exaggerate, and you reframe the &ldquo;gap&rdquo; as alignment with their own training model. Composure + honesty.</div></div>
+<div class="qcard"><div class="q">&ldquo;Why? &hellip; Why? &hellip; But <em>why</em> does fast feedback matter to you specifically?&rdquo; (They'll keep asking why.)</div>
+<span class="lbl ans">Hold your line</span><p>Don't get rattled by repetition. Peel one layer each time: &ldquo;Because I improve fastest when I'm scored objectively&rdquo; &rarr; &ldquo;Because vague feedback lets me fool myself&rdquo; &rarr; &ldquo;And markets never let you fool yourself — the P&amp;L is the truth.&rdquo; Landing on a genuine principle ends the loop.</p></div>
+
+<h2 class="sec">10.3 The Grilling — Knowledge Under Fire</h2>
+<div class="qcard"><div class="q">&ldquo;Define volatility. &mdash; Wrong, that's too vague. Try again. &mdash; How do you <em>know</em> that's right?&rdquo;</div>
+<span class="lbl ans">Hold your line</span><p>Tighten, don't crumble: &ldquo;Volatility is the dispersion of returns — statistically, the standard deviation of returns over a period. I know it's right because it's the definition used to price options via Vega, and the VIX is literally an annualised implied version of it.&rdquo; Anchoring to a <em>use</em> (option pricing) proves you're not reciting.</p></div>
+<div class="qcard"><div class="q">&ldquo;Interest rates rise. Bonds do what? &mdash; Prove it. Why? Don't just assert it.&rdquo;</div>
+<span class="lbl ans">Hold your line</span><p>&ldquo;Prices fall. Proof by arbitrage intuition: a new bond now pays the higher rate, so an existing bond paying the old, lower coupon is worth less — its price must drop until its yield matches the new market rate. Price and yield are two sides of the same coin, moving inversely.&rdquo;</p></div>
+<div class="qcard"><div class="q">&ldquo;You claim GATE aptitude of 13.69. Prove it — 17 &times; 23, now. And what's 7/8 as a percent? Faster.&rdquo;</div>
+<span class="lbl ans">Hold your line</span><p>17&times;23 = 17&times;20 + 17&times;3 = 340+51 = <strong>391</strong>. 7/8 = <strong>87.5%</strong>. Say the method briefly, then the answer. If you blank, breathe and recompute out loud — <em>process visible</em> beats a lucky guess. (Drill Section 6 so this never fails.)</p></div>
+<div class="qcard"><div class="q">&ldquo;Your TradeLab AI 'measures emotional bias.' That's pseudoscience. Defend it or admit it's a gimmick.&rdquo;</div>
+<span class="lbl ans">Hold your line</span><p>&ldquo;It's a proxy, and I'd never claim clinical precision. But specific behaviours are observable: chasing after a large move, flipping decisions right after a loss, a rationale that contradicts the action. Aggregated over many decisions, those signals are meaningful coaching feedback — not a diagnosis. I built it to prompt reflection, and I'm comfortable defending it as that, not more.&rdquo;</p>
+<div class="box tip"><span class="bt">Key skill shown</span> You hold the defensible claim and voluntarily surrender the indefensible one. That precision is exactly what a desk wants when a trader reports a position.</div></div>
+
+<h2 class="sec">10.4 The Grilling — Curveballs &amp; &ldquo;What if&rdquo;</h2>
+<div class="qcard"><div class="q">&ldquo;What if we reject you today?&rdquo;</div>
+<span class="lbl ans">Answer</span><p>&ldquo;I'll ask what I was weakest on, close that gap, and reapply or find another path into markets. One rejection is data, not a verdict — the same way one losing trade isn't.&rdquo;</p></div>
+<div class="qcard"><div class="q">&ldquo;What if your risk limit is cut to zero after three losing days? React.&rdquo;</div>
+<span class="lbl ans">Answer</span><p>&ldquo;I'd treat it as correct risk management, not punishment — protecting capital during a bad run is the point. I'd review my decisions for a process flaw versus just variance, and earn the limit back with disciplined, smaller sizing.&rdquo;</p></div>
+<div class="qcard"><div class="q">&ldquo;Estimate the number of options contracts traded on the Nifty in a day.&rdquo; (Guesstimate.)</div>
+<span class="lbl ans">Answer (show structure)</span><p>Don't panic at not knowing the figure. Reason: &ldquo;Nifty options are among the most active in the world; participants in the millions, active traders in the hundreds of thousands, each doing tens of contracts &rarr; order of tens of millions of contracts/day. I'd anchor to a known reference if I had one, but the method matters more than the exact number.&rdquo; They're testing structured estimation, not trivia.</p></div>
+<div class="qcard"><div class="q">&ldquo;I think you're overrating that chess-and-trading analogy. Everyone says it. Why should I care?&rdquo;</div>
+<span class="lbl ans">Hold your line</span><p>&ldquo;Fair — it's overused because it's true, but let me make it concrete rather than generic: the specific transferable habit is <em>resigning</em>. A weak player clings to a lost position hoping the opponent blunders; that's the exact psychology of refusing a stop-loss. I've trained the instinct to let go of a lost position, in chess and in my simulator. That's the part worth caring about.&rdquo;</p></div>
+
+<!-- ===================== SECTION 11 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Eleven</div>
+  <h1>Full Mock Interview (Start to Finish)</h1>
+  <p>A complete simulated interview with gradually rising difficulty — resume, projects, finance, trading, programming, SQL, system design, behavioral and HR. Model answers are compressed; expand them in your own words.</p>
+</div>
+
+<h2 class="sec">11.1 Round 0 — The Aptitude Filter (before you meet anyone)</h2>
+<div class="box"><span class="bt">Simulate this first</span> Set a timer: <strong>20 questions in 8 minutes</strong> from Section 6. If you can't clear ~80% accurately in time, the rest of this mock is premature — the aptitude round is where most candidates are cut. Rebuild speed, then continue.</div>
+
+<h2 class="sec">11.2 Round 1 — Warm-Up &amp; Resume (Easy)</h2>
+<div class="qcard"><div class="q"><strong>I:</strong> Tell me about yourself in a minute.</div><span class="lbl ans">You</span><p>[Section 3.1 answer — two threads: quantitative + builder, landing on markets.]</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> Why a trading firm, given your ECE degree?</div><span class="lbl ans">You</span><p>[Section 3.2 — the pivot, evidenced by TradeLab AI.]</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> Your CGPA is 7.37 — comfortable with that?</div><span class="lbl ans">You</span><p>[Section 3.3 — honest framing, pivot to GATE + projects.]</p></div>
+
+<h2 class="sec">11.3 Round 2 — Projects (Rising)</h2>
+<div class="qcard"><div class="q"><strong>I:</strong> Pitch TradeLab AI in 30 seconds.</div><span class="lbl ans">You</span><p>[Section 4.1 pitch — simulator + AI evaluates decision <em>quality</em>, not price prediction.]</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> Where's the line between your deterministic code and the LLM?</div><span class="lbl ans">You</span><p>&ldquo;P&amp;L, portfolio and skill-scores are deterministic; the LLM only produces qualitative critique against a fixed rubric, returned as validated JSON.&rdquo;</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> What's the biggest flaw in using it to train real traders?</div><span class="lbl ans">You</span><p>[Section 4.1 Q17 — no real slippage/impact and no real emotional stakes; it builds process, not the psychology of real risk.]</p></div>
+
+<h2 class="sec">11.4 Round 3 — Finance &amp; Trading (Harder)</h2>
+<div class="qcard"><div class="q"><strong>I:</strong> Futures vs options — one line each.</div><span class="lbl ans">You</span><p>&ldquo;Future = obligation for both sides; option = a right, not obligation, for the buyer who pays a premium.&rdquo;</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> The Fed hikes 50bps unexpectedly. Walk me through the reaction across bonds, equities and USD/INR.</div><span class="lbl ans">You</span><p>&ldquo;Surprise hike &rarr; bond prices fall / yields jump; equities likely sell off (higher discount rate, esp. growth); the dollar strengthens, so USD/INR tends to rise (rupee weakens), all else equal. The size of the reaction depends on how much was already priced in.&rdquo;</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> A trade offers +&#8377;300 at 40% and &minus;&#8377;100 at 60%. Take it? Size it?</div><span class="lbl ans">You</span><p>&ldquo;EV = 0.4&times;300 &minus; 0.6&times;100 = +&#8377;60 — positive expectancy, so yes, but I'd size to risk a small fixed % of capital because a single positive-EV bet can still lose.&rdquo;</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> Good news comes out but the market falls. What does that tell you?</div><span class="lbl ans">You</span><p>&ldquo;The news was already priced in, or positioning was too long — a bearish sign about sentiment.&rdquo;</p></div>
+
+<h2 class="sec">11.5 Round 4 — Technical &amp; SQL (Targeted)</h2>
+<div class="qcard"><div class="q"><strong>I:</strong> Second-highest score in SQL?</div><span class="lbl ans">You</span><p>[Section 7 Q7 — subquery or DENSE_RANK.]</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> Your Node API blocks while calling the LLM. What do you change?</div><span class="lbl ans">You</span><p>&ldquo;Make it async — return the deterministic result immediately, fetch the evaluation asynchronously (queue + polling/websocket), with retry/backoff if the model is down.&rdquo;</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> Expected value of a fair die?</div><span class="lbl ans">You</span><p>&ldquo;3.5.&rdquo;</p></div>
+
+<h2 class="sec">11.6 Round 5 — Behavioral &amp; Curveball (Pressure)</h2>
+<div class="qcard"><div class="q"><strong>I:</strong> Tell me about a time you cut a loss.</div><span class="lbl ans">You</span><p>[STAR — chess resignation or scrapping a failing feature at Hackfinity; emphasise letting go without ego.]</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> Estimate how many chess games are played on Chess.com in a day. (Guesstimate.)</div><span class="lbl ans">You</span><p>&ldquo;Tens of millions of users, a few million active daily, each a handful of games &rarr; order of ~10 million games/day. Method: users &times; active fraction &times; games per active user.&rdquo;</p></div>
+
+<h2 class="sec">11.7 Round 6 — HR &amp; Close</h2>
+<div class="qcard"><div class="q"><strong>I:</strong> Why should we hire you over a commerce graduate who knows finance already?</div><span class="lbl ans">You</span><p>[Section 8 Q3 — quant firepower + builder + demonstrated markets interest; vocabulary is learnable, thinking style isn't.]</p></div>
+<div class="qcard"><div class="q"><strong>I:</strong> Any questions for us?</div><span class="lbl ans">You</span><p>[Section 8 Q12 — PPO conversion, desk/products, rules vs discretion.]</p></div>
+<div class="box gold"><span class="bt">Self-scoring rubric after each mock</span>
+Rate yourself 1–5 on: (1) aptitude speed, (2) clarity of the pivot story, (3) finance accuracy, (4) composure under interruption, (5) did every project answer end in a trade-off? Anything below 4 is your homework for the next pass.</div>
+
+<!-- ===================== SECTION 12 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Twelve</div>
+  <h1>Weakness Analysis &amp; What to Learn Before the Interview</h1>
+  <p>An honest audit of where your resume and preparation are thin for <em>this specific role</em> — and a concrete plan to close each gap. Reading this now is far cheaper than discovering it live.</p>
+</div>
+
+<h2 class="sec">12.1 Predicted Weak Spots (Ranked by Risk)</h2>
+<table class="cmp">
+<tr><th>#</th><th>Gap</th><th>Why it's risky here</th><th>Severity</th></tr>
+<tr><td>1</td><td><strong>No formal finance knowledge / no real-money trading</strong></td><td>They'll probe how deep your markets interest really is; thin answers on rates/derivatives will show.</td><td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td></tr>
+<tr><td>2</td><td><strong>Aptitude speed may have decayed since GATE prep</strong></td><td>The timed test is the hard filter; rusty speed = eliminated before any interview.</td><td><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td></tr>
+<tr><td>3</td><td><strong>Can't discuss current markets fluently</strong></td><td>&ldquo;What moved markets this week?&rdquo; is a near-certain question; blanking is fatal.</td><td><span class="stars">&#9733;&#9733;&#9733;&#9733;</span></td></tr>
+<tr><td>4</td><td><strong>Project code wasn't available / may be shallow in places</strong></td><td>Deep follow-ups on TradeLab/Deal Hunt internals could expose tutorial-level understanding.</td><td><span class="stars">&#9733;&#9733;&#9733;&#9733;</span></td></tr>
+<tr><td>5</td><td><strong>&ldquo;AI-powered&rdquo; claims could be over-stated</strong></td><td>A sharp interviewer will ask exactly what the AI does; vague buzzwords hurt.</td><td><span class="stars">&#9733;&#9733;&#9733;</span></td></tr>
+<tr><td>6</td><td><strong>Probability/statistics beyond basics</strong></td><td>You list Prob &amp; Stats; expect EV, conditional probability, maybe simple Bayes.</td><td><span class="stars">&#9733;&#9733;&#9733;</span></td></tr>
+<tr><td>7</td><td><strong>Behavioral stories not yet crisp</strong></td><td>Rambling STAR answers waste your strongest material.</td><td><span class="stars">&#9733;&#9733;</span></td></tr>
+</table>
+
+<h2 class="sec">12.2 The Fix — A Concrete Pre-Interview Plan</h2>
+<div class="box tip"><span class="bt">Gap 1 &amp; 3 — Markets fluency (do this daily, starting today)</span>
+<ul style="margin-bottom:0;">
+<li>Every morning, read one market wrap (e.g. a mainstream business daily or a markets newsletter). Write <strong>3 lines</strong>: what moved, by how much, and <em>why</em>.</li>
+<li>Track weekly: latest <strong>Fed</strong> &amp; <strong>RBI</strong> rate + tone; rough levels of <strong>Nifty, Sensex, S&amp;P 500, crude, gold, USD/INR, 10-yr yields</strong>.</li>
+<li>Learn the mechanics of <strong>interest-rate &amp; bond futures</strong> specifically — this is Futures First's core. Understand the price-yield inverse relationship cold.</li>
+<li>Free, credible primers: <strong>CME Institute</strong> (futures/options courses), <strong>Zerodha Varsity</strong> (Indian markets, derivatives), <strong>Investopedia</strong> for definitions. <span class="small">(Sources named for your own study; verify against current material.)</span></li>
+</ul></div>
+<div class="box tip"><span class="bt">Gap 2 &amp; 6 — Aptitude &amp; probability speed</span>
+<ul style="margin-bottom:0;">
+<li>Daily: 30 timed mixed quant questions (Section 6) + 10 minutes of the mental-math toolkit. Track accuracy <em>and</em> seconds/question.</li>
+<li>Re-drill expected value, conditional probability, and &ldquo;at least one&rdquo; complement problems until instant.</li>
+<li>Do at least three full timed simulations of ~40 questions in ~30 minutes before the real test.</li>
+</ul></div>
+<div class="box tip"><span class="bt">Gap 4 &amp; 5 — Own your projects (and push the code)</span>
+<ul style="margin-bottom:0;">
+<li><strong>Push TradeLab AI &amp; Deal Hunt to GitHub</strong> and re-read your own code — you must be able to explain <em>every</em> architectural choice and its trade-off.</li>
+<li>Write down, in one honest sentence each, exactly what the &ldquo;AI&rdquo; does in each project. If it's light, say so precisely.</li>
+<li>Prepare one genuine bug/wrong-decision story per project (Section 4.3 Q26).</li>
+</ul></div>
+<div class="box tip"><span class="bt">Gap 7 — Behavioral polish</span>
+Write out the 8 stories in Section 9.1, then practise each in 90 seconds out loud. Record once. Trim ruthlessly.</div>
+
+<h2 class="sec">12.3 What You Do NOT Need to Worry About</h2>
+<ul>
+<li><strong>Not being from commerce/finance</strong> — they hire for aptitude and train the finance. Your GATE result is a stronger signal than a finance degree for <em>this</em> firm.</li>
+<li><strong>Heavy CS/DSA depth</strong> — this isn't a SDE interview; light probes only.</li>
+<li><strong>Having a live trading track record</strong> — genuinely not expected of an intern; honesty about simulation is fine.</li>
+</ul>
+<div class="box gold"><span class="bt">The mindset that ties it together</span>
+Your single biggest risk is <em>under-preparing on markets while over-relying on your tech story</em>. Your single biggest asset is that your project already speaks the firm's language. Spend your prep time turning the &#9733;&#9733;&#9733;&#9733;&#9733; gaps into strengths, and you walk in as the rare candidate who is both quantitatively sharp <em>and</em> demonstrably curious about trading.</div>
+
+
+<!-- ===================== SECTION 13 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Thirteen</div>
+  <h1>High-Probability Questions, Ranked</h1>
+  <p>Top 50 in each category, sorted by how likely you are to face them. Legend: <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Very High &middot; <span class="stars">&#9733;&#9733;&#9733;&#9733;</span> High &middot; <span class="stars">&#9733;&#9733;&#9733;</span> Medium &middot; <span class="stars">&#9733;&#9733;</span> Low.</p>
+</div>
+
+<h2 class="sec">13.1 Top 50 Resume Questions</h2>
+<table>
+<tr><th>#</th><th>Question</th><th>P</th></tr>
+<tr><td>1</td><td>Tell me about yourself.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>2</td><td>You're ECE — why markets/trading?</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>3</td><td>Walk me through TradeLab AI.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>4</td><td>Tell me about your GATE qualification / aptitude score.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>5</td><td>Your CGPA is 7.37 — explain.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>6</td><td>What did you do at D2 Automation?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>7</td><td>Why not a software/electronics job?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>8</td><td>Rank your listed skills by confidence.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>9</td><td>How does chess relate to trading?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>10</td><td>Have you ever traded real money?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>11</td><td>What's the AI part of TradeLab AI, exactly?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>12</td><td>Why should we pick you over a finance graduate?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>13</td><td>Tell me about Deal Hunt.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>14</td><td>What did the Full-Stack GenAI course teach you?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>15</td><td>What is agentic AI / RAG?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>16</td><td>Tell me about Hackfinity 2025.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>17</td><td>How does ECE prepare you for this?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>18</td><td>Which project taught you the most?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>19</td><td>Prove your &ldquo;pattern recognition&rdquo; skill.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>20</td><td>Would you trust an AI to trade? </td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>21–30</td><td>Class X/XII scores; why CS for GATE; your GATE marks/rank; Docker use; YOLO/CV work; Telegram bot details; astronomy interest; Robonox role; drone bootcamp relevance; favourite subject.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>31–40</td><td>Biggest project challenge; a bug you fixed; solo vs team work; your role in a 2-person team; time management across projects+study; how you learn new tech; a course you applied immediately; why so many certifications; strongest programming language; SQL comfort.</td><td>&#9733;&#9733;</td></tr>
+<tr><td>41–50</td><td>Relocation; long-term plan; will you leave for software; family's view of finance; internship vs full-time expectations; what you'd build next; a skill you're missing; how you handle criticism; why Chandigarh&rarr;Kolkata; anything not on your resume we should know.</td><td>&#9733;&#9733;</td></tr>
+</table>
+
+<h2 class="sec">13.2 Top 50 Project Questions</h2>
+<table>
+<tr><th>#</th><th>Question</th><th>P</th></tr>
+<tr><td>1</td><td>30-second pitch of TradeLab AI.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>2</td><td>End-to-end architecture (client&rarr;API&rarr;DB&rarr;LLM).</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>3</td><td>What does the AI evaluation engine actually do?</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>4</td><td>Why PostgreSQL (vs Mongo in Deal Hunt)?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>5</td><td>Biggest flaw of your simulator as a trainer?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>6</td><td>How do you prevent look-ahead / future-peeking?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>7</td><td>How is &ldquo;emotional bias&rdquo; measured — defend it.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>8</td><td>Where's the boundary between deterministic code and the LLM?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>9</td><td>How do you stop LLM hallucination / malformed output?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>10</td><td>Database schema of TradeLab AI.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>11</td><td>How do XP / skill-scores / leaderboard get computed?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>12</td><td>Async handling of a slow LLM call.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>13</td><td>Security risks &amp; mitigations (auth, prompt injection, secrets).</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>14</td><td>What breaks at 100k users first?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>15</td><td>Deployment (Docker) setup.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>16</td><td>How do you match the same product across sources (Deal Hunt)?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>17</td><td>How do you keep prices fresh / handle stale data?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>18</td><td>How do you make scraping robust to site changes?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>19</td><td>Top 3 future improvements to TradeLab AI.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>20</td><td>A real bug and how you fixed it.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>21–35</td><td>REST endpoints; candlestick rendering; TradingView integration; indexing OHLC; window functions used; performance of big charts; caching strategy; rate-limiting the AI; JWT/session auth; how outcomes are computed; how scenarios are chosen; portfolio/P&amp;L logic; testing approach; error handling; logging.</td><td>&#9733;&#9733;</td></tr>
+<tr><td>36–50</td><td>Why React; state management; virtual DOM; MongoDB vs SQL trade-off; search/filter/sort at scale; how the recommendation/AI ranking works; data normalisation; handling API failures; idempotency; scaling reads; CDN/static hosting; monitoring; how you'd add live data; slippage modelling; over-fitting to historical scenarios.</td><td>&#9733;&#9733;</td></tr>
+</table>
+
+<h2 class="sec">13.3 Top 50 Finance Questions</h2>
+<table>
+<tr><th>#</th><th>Question</th><th>P</th></tr>
+<tr><td>1</td><td>What is a derivative?</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>2</td><td>Futures vs forwards vs options.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>3</td><td>Call vs put; who bears unlimited risk.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>4</td><td>Interest rates up &rarr; bond prices? Why?</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>5</td><td>What is margin &amp; leverage; the danger.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>6</td><td>What is risk management / position sizing?</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>7</td><td>What moved markets this week?</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>8</td><td>What does the RBI / Fed do; hawkish vs dovish.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>9</td><td>What is volatility; the VIX.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>10</td><td>What is liquidity; why trade liquid products.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>11</td><td>Inflation and its market effects.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>12</td><td>Bull vs bear market.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>13</td><td>Support &amp; resistance.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>14</td><td>What is market sentiment; how to read it.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>15</td><td>Good news, price falls — meaning?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>16</td><td>Long vs short; can you sell first?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>17</td><td>Hedging vs speculation vs arbitrage.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>18</td><td>Nifty vs Sensex vs S&amp;P 500 vs Dow vs NASDAQ.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>19</td><td>What drives crude oil / gold / USD-INR?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>20</td><td>Risk-reward ratio &amp; expectancy vs win-rate.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>21–35</td><td>RSI, MACD, moving averages, candlesticks, volume, trend lines; open interest; contango/backwardation; basis; bid-ask spread; the Greeks; why sell options; GDP; economic indicators; NFP.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>36–50</td><td>Interest-rate futures mechanics; yield curve; repo rate; spread/relative-value trades; mark-to-market; clearing house &amp; counterparty risk; settlement types; primary vs secondary market; stop-loss discipline; loss aversion &amp; FOMO; efficient markets idea; P/E basics; diversification; drawdown; what makes a good trader.</td><td>&#9733;&#9733;</td></tr>
+</table>
+
+<h2 class="sec">13.4 Top 50 Aptitude Questions (Types)</h2>
+<table>
+<tr><th>#</th><th>Type</th><th>P</th></tr>
+<tr><td>1</td><td>Rapid multiplication / mental math (2–3 digit).</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>2</td><td>Percentage change &amp; successive %.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>3</td><td>Profit &amp; loss / discount.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>4</td><td>Ratio &amp; proportion.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>5</td><td>Averages (incl. weighted / removal).</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>6</td><td>Simple probability &amp; expected value.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>7</td><td>Data interpretation (tables/pie/bar).</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>8</td><td>Number series / next-in-sequence.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>9</td><td>Time-speed-distance.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>10</td><td>Time &amp; work.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>11</td><td>Fraction&harr;percent conversions.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>12</td><td>Permutation &amp; combination.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>13</td><td>Units-digit / remainder / divisibility.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>14</td><td>Simple &amp; compound interest.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>15</td><td>Mensuration (area/volume basics).</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>16</td><td>Logical puzzles / trick questions (bat-and-ball type).</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>17</td><td>Coding-decoding / letter-number.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>18</td><td>Odd-one-out / classification.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>19</td><td>Estimation / guesstimates.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>20</td><td>Basic statistics (mean/median/mode/SD).</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>21–50</td><td>Mixtures &amp; alligation; ages; partnerships; pipes &amp; cisterns; boats &amp; streams; calendars/clocks; probability with cards/dice; combinatorial counting; set/Venn problems; blood relations; direction sense; seating arrangement; syllogisms; cube/dice reasoning; matrix DI; growth rates; quick squares/cubes; approximation; ratio-of-changes; expected-value trading framings.</td><td>&#9733;&#9733;</td></tr>
+</table>
+
+<h2 class="sec">13.5 Top 50 Technical Questions</h2>
+<table>
+<tr><th>#</th><th>Question</th><th>P</th></tr>
+<tr><td>1</td><td>SQL: second-highest / Nth-highest value.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>2</td><td>Python: list vs tuple vs dict vs set.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>3</td><td>Expected value / basic probability in code.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>4</td><td>SQL joins &amp; WHERE vs HAVING.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>5</td><td>Big-O and examples.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>6</td><td>4 pillars of OOP.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>7</td><td>What is an index; its trade-off.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>8</td><td>ACID properties.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>9</td><td>Node single-thread / event loop.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>10</td><td>React virtual DOM / useState vs useEffect.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>11</td><td>REST verbs &amp; idempotency.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>12</td><td>Binary search / reverse string / palindrome.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>13</td><td>SQL vs NoSQL — when each.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>14</td><td>Process vs thread; concurrency vs parallelism.</td><td>&#9733;&#9733;</td></tr>
+<tr><td>15</td><td>TCP vs UDP (latency framing).</td><td>&#9733;&#9733;</td></tr>
+<tr><td>16</td><td>Debug a slow API endpoint.</td><td>&#9733;&#9733;</td></tr>
+<tr><td>17</td><td>Git merge vs rebase; conflicts.</td><td>&#9733;&#9733;</td></tr>
+<tr><td>18</td><td>Generators / mutable-default trap (Python).</td><td>&#9733;&#9733;</td></tr>
+<tr><td>19</td><td>Middleware in Express.</td><td>&#9733;&#9733;</td></tr>
+<tr><td>20</td><td>Design a scalable leaderboard.</td><td>&#9733;&#9733;</td></tr>
+<tr><td>21–50</td><td>FizzBuzz; find duplicates; word frequency; normalization; primary/foreign key; deadlock; mutex vs semaphore; paging; HTTP status codes; HTTPS/TLS; what happens when you type a URL; composition vs inheritance; overloading vs overriding; abstract class vs interface; GIL; shallow vs deep copy; window functions; transaction/rollback; N+1 query; caching (Redis); pagination; JWT; SQL injection prevention; CORS; env/secrets handling; Docker basics; array vs linked list; stack/queue uses; hash collisions; recursion vs iteration.</td><td>&#9733;&#9733;</td></tr>
+</table>
+
+<h2 class="sec">13.6 Top 50 HR Questions</h2>
+<table>
+<tr><th>#</th><th>Question</th><th>P</th></tr>
+<tr><td>1</td><td>Why Futures First?</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>2</td><td>Why finance / why trading?</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>3</td><td>Why should we hire you?</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>4</td><td>Strengths &amp; weaknesses.</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>5</td><td>Do you have questions for us?</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>6</td><td>Where do you see yourself in 3–5 years?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>7</td><td>Tell me about a failure.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>8</td><td>Biggest achievement.</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>9</td><td>How do you handle pressure / long hours?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>10</td><td>Relocation to Kolkata/other office?</td><td>&#9733;&#9733;&#9733;&#9733;</td></tr>
+<tr><td>11</td><td>Comfortable with a performance-driven culture?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>12</td><td>Stipend/salary expectations.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>13</td><td>Will you leave for a software role?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>14</td><td>How do you handle criticism/feedback?</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>15</td><td>Leadership example.</td><td>&#9733;&#9733;&#9733;</td></tr>
+<tr><td>16–50</td><td>Conflict story; teamwork story; a time you led; a time you followed; short-term vs long-term thinking; how you prioritise; a risk you took; a time you were wrong; how you make decisions; what motivates you; how you define success; who inspires you; hobbies; how you handle boredom; how you handle failure repeatedly; your work style; remote vs office; handling ambiguity; a goal you set; what your friends say about you; a time you helped someone; ethics dilemma; why this city; PPO expectations; how you learn fast; what you'd improve about yourself; a book/idea that changed you; describe yourself in 3 words; strengths a teammate would name; what makes you unique.</td><td>&#9733;&#9733;</td></tr>
+</table>
+
+
+<!-- ===================== SECTION 14 DIVIDER ===================== -->
+<div class="section-divider">
+  <div class="num">Section Fourteen</div>
+  <h1>One-Day Revision Guide + Top 200 Questions</h1>
+  <p>Everything for the final 24 hours: one-page cheat sheets to skim the night before, and the master list of the 200 highest-probability questions sorted by likelihood.</p>
+</div>
+
+<h2 class="sec">14.1 One-Page: Company Summary</h2>
+<div class="box">
+<strong>Futures First (Hertshten Group)</strong> — proprietary trading &amp; market-research firm; trades its <em>own</em> capital in the world's most liquid exchange-traded derivatives (interest-rate/bond, index, currency, commodity futures). 20+ years in India; 5 offices: <strong>Gurgaon, Kolkata, Bengaluru, Hyderabad, Jaipur</strong>. Culture: quantitative, disciplined, performance-driven, heavy in-house training. <strong>Role:</strong> Financial Market Intern (4–6 months, ~&#8377;40k/mo, PPO possible) — simulated trading, read news/data for sentiment, pattern recognition, TA/FA, decisions under uncertainty. <strong>Selection:</strong> fast quant aptitude test &rarr; game/group round &rarr; interviews. <strong>Your hook:</strong> GATE aptitude + TradeLab AI = quantitative + demonstrably curious about trading.</div>
+
+<h2 class="sec">14.2 One-Page: Finance Cheat Sheet</h2>
+<div class="box">
+<strong>Derivative</strong> = value from an underlying. <strong>Future</strong> = obligation, standardised, exchange-traded, cleared, daily MTM. <strong>Forward</strong> = private, customisable, counterparty risk. <strong>Option</strong> = right not obligation; <em>call</em>=buy/bullish, <em>put</em>=sell/bearish; buyer risk = premium, seller risk = large. <strong>Rates &uarr; &rarr; bond prices &darr;</strong> (yield inverse to price). <strong>Margin</strong>=collateral; <strong>leverage</strong> amplifies both ways. <strong>Volatility</strong>=dispersion of returns (VIX=fear gauge). <strong>Liquidity</strong>=trade in size w/o moving price. <strong>Hedge</strong>=offset risk; <strong>speculate</strong>=take a view; <strong>arbitrage</strong>=risk-free price gap. <strong>EV</strong>=&Sigma;(outcome&times;prob). <strong>Expectancy</strong>&gt;win-rate. <strong>Hawkish</strong>=tighten, <strong>dovish</strong>=ease. <strong>Contango</strong>=futures&gt;spot; <strong>backwardation</strong>=futures&lt;spot.</div>
+
+<h2 class="sec">14.3 One-Page: Trading Terminology</h2>
+<div class="box two-col">
+Long / Short &middot; Bid-Ask spread &middot; Open interest &middot; Tick size &middot; Basis &middot; Slippage &middot; Stop-loss &middot; Drawdown &middot; Position sizing &middot; Risk-reward &middot; Mark-to-market &middot; Clearing house &middot; Initial/maintenance margin &middot; Delta/Gamma/Theta/Vega/Rho &middot; ITM/ATM/OTM &middot; Intrinsic vs time value &middot; Support/Resistance &middot; Trend line &middot; SMA/EMA &middot; Golden/Death cross &middot; RSI (70/30, divergence) &middot; MACD &middot; Volume confirmation &middot; Doji/Hammer/Engulfing &middot; Yield curve &middot; Repo rate &middot; NFP/CPI/GDP/PMI &middot; VIX &middot; Spread/relative-value trade &middot; FOMO/loss aversion/tilt.</div>
+
+<h2 class="sec">14.4 One-Page: Resume Revision (Your Talking Points)</h2>
+<div class="box">
+<strong>Positioning:</strong> GATE-qualified engineer who thinks in probabilities + builder who made an AI trading-decision simulator. <strong>Pivot line:</strong> &ldquo;My degree says electronics; my behaviour says markets — I built TradeLab AI before any interview existed.&rdquo; <strong>GATE:</strong> CS qualified, aptitude 13.69/15 (total 32.49). <strong>D2 Automation:</strong> n8n + OpenAI/Gemini workflows, Telegram bot, killed manual work. <strong>TradeLab AI:</strong> React/Node/Express/PostgreSQL/TradingView/LLM; evaluates decision <em>quality</em> not price. <strong>Deal Hunt:</strong> multi-source price aggregation. <strong>Honesty:</strong> no formal finance / no big real-money record — closing it deliberately. <strong>Chess:</strong> cutting losses = respecting a stop.</div>
+
+<h2 class="sec">14.5 One-Page: Project Architecture Summary</h2>
+<div class="flow">
+<span class="step"><strong>TradeLab AI:</strong> React (charts/UI) <span class="arrow">&rarr;</span> Node/Express API (auth, scenarios, decisions, portfolio, scoring, AI-eval service) <span class="arrow">&rarr;</span> PostgreSQL (users, ohlc, news, decisions, evaluations, portfolio, skill_scores) <span class="arrow">&harr;</span> LLM API (rubric-based JSON critique).</span>
+<span class="step"><strong>Key defences:</strong> server-side look-ahead prevention &middot; deterministic P&amp;L vs LLM-only critique &middot; JSON validation vs hallucination &middot; async LLM calls &middot; composite index (scenario_id, ts).</span>
+<span class="step"><strong>Deal Hunt:</strong> React <span class="arrow">&rarr;</span> Node/Express <span class="arrow">&rarr;</span> Mongo/Postgres; source adapters &rarr; normalisation &rarr; matching/dedup &rarr; search/filter/sort with indexes + caching.</span>
+</div>
+
+<h2 class="sec">14.6 One-Page: SQL Revision</h2>
+<pre><span class="cm">-- 2nd highest</span>
+SELECT MAX(x) FROM t WHERE x &lt; (SELECT MAX(x) FROM t);
+<span class="cm">-- Nth highest / ranking</span>
+SELECT x FROM (SELECT x, DENSE_RANK() OVER(ORDER BY x DESC) r FROM t) s WHERE r=N;
+<span class="cm">-- leaderboard</span>
+SELECT user_id, SUM(xp) t, RANK() OVER(ORDER BY SUM(xp) DESC) FROM s GROUP BY user_id;
+<span class="cm">-- joins: INNER=matches only; LEFT=all left + NULLs</span>
+<span class="cm">-- WHERE filters rows (pre-group); HAVING filters groups (post-aggregate)</span>
+<span class="cm">-- index = faster reads, slower writes; ACID = Atomic/Consistent/Isolated/Durable</span></pre>
+
+<h2 class="sec">14.7 One-Page: DSA / Quant Formula Revision</h2>
+<div class="box">
+Big-O: O(1) hash &middot; O(log n) binary search &middot; O(n) scan &middot; O(n log n) sort &middot; O(n&sup2;) nested. Hash map = avg O(1). Binary search needs sorted input. &nbsp;|&nbsp; <strong>Quant:</strong> successive % = a+b+ab/100 &middot; equal SP &plusmn;x% &rarr; loss (x/10)&sup2;% &middot; avg speed = 2ab/(a+b) &middot; km/h&rarr;m/s &times;5/18 &middot; P(&ge;1)=1&minus;P(0) &middot; EV=&Sigma;(val&times;p) &middot; C(n,r)=n!/(r!(n&minus;r)!) &middot; HCF&times;LCM=product &middot; units-digit cycles (7:7,9,3,1).</div>
+
+<h2 class="sec">14.8 One-Page: Behavioral Answers (Story Bank)</h2>
+<div class="box">
+1) <strong>TradeLab AI build</strong> — initiative/ownership. 2) <strong>Look-ahead bug</strong> — failure/integrity. 3) <strong>D2 automation</strong> — impact/reliability. 4) <strong>GATE CS as ECE</strong> — learning/discipline. 5) <strong>Hackfinity 2-person</strong> — teamwork/conflict. 6) <strong>Robonox/drone</strong> — hands-on/collaboration. 7) <strong>Chess resignation</strong> — cutting losses. 8) <strong>Changed my mind</strong> — coachability. &nbsp; <em>Format: S&rarr;T&rarr;A&rarr;R, most words on Action + Result, 60–90 sec.</em></div>
+
+<h2 class="sec">14.9 Night-Before Checklist</h2>
+<div class="box gold">
+<ul style="margin-bottom:0;">
+<li>&#9744; Do one timed aptitude set (~20 Qs / 8 min). Warm up the speed.</li>
+<li>&#9744; Read today's market wrap; note Fed/RBI stance + levels of Nifty, S&amp;P, crude, gold, USD/INR.</li>
+<li>&#9744; Say your &ldquo;Tell me about yourself&rdquo; and the pivot answer out loud twice.</li>
+<li>&#9744; Re-skim the finance cheat sheet + trading terminology.</li>
+<li>&#9744; Rehearse the TradeLab AI 30-sec pitch + its biggest-flaw answer.</li>
+<li>&#9744; Prepare 3 questions to ask them.</li>
+<li>&#9744; Sleep. A rested brain does mental math faster than a crammed, tired one.</li>
+</ul></div>
+
+<h2 class="sec">14.10 TOP 200 Highest-Probability Futures First Interview Questions</h2>
+<p class="small">Sorted by likelihood and importance. Tier A = near-certain; Tier B = very likely; Tier C = likely; Tier D = possible. Answers are in the referenced sections.</p>
+
+<h3>Tier A — Near-Certain (1–40) <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></h3>
+<div class="two-col small">
+1. Tell me about yourself.<br>
+2. You're ECE — why markets/trading?<br>
+3. Why Futures First specifically?<br>
+4. Walk me through TradeLab AI.<br>
+5. What does its AI engine actually do?<br>
+6. Tell me about your GATE aptitude score.<br>
+7. Why should we hire you?<br>
+8. Your strengths and weaknesses.<br>
+9. Have you traded real money?<br>
+10. What is a derivative?<br>
+11. Futures vs options.<br>
+12. Call vs put.<br>
+13. Interest rates up &rarr; bonds? Why?<br>
+14. What is margin &amp; leverage?<br>
+15. What is risk management?<br>
+16. What moved markets recently?<br>
+17. [Live] quick mental-math problem.<br>
+18. [Live] a probability / EV problem.<br>
+19. Your CGPA is 7.37 — explain.<br>
+20. Why not software/electronics?<br>
+21. What did you do at D2 Automation?<br>
+22. TradeLab architecture end-to-end.<br>
+23. Biggest flaw of your simulator.<br>
+24. Why PostgreSQL here?<br>
+25. What is volatility?<br>
+26. What is liquidity?<br>
+27. How do you read market sentiment?<br>
+28. Position sizing — how?<br>
+29. Risk-reward / expectancy vs win-rate.<br>
+30. Do you have questions for us?<br>
+31. Where in 3–5 years?<br>
+32. Tell me about a failure.<br>
+33. How do you handle pressure?<br>
+34. Relocation to Kolkata?<br>
+35. Why finance over other quant paths?<br>
+36. How does chess relate to trading?<br>
+37. Bull vs bear market.<br>
+38. Hawkish vs dovish; Fed/RBI role.<br>
+39. Good news, price falls — meaning?<br>
+40. Would you trust AI to trade?
+</div>
+
+<h3>Tier B — Very Likely (41–100) <span class="stars">&#9733;&#9733;&#9733;&#9733;</span></h3>
+<div class="two-col small">
+41. Long vs short; can you sell first?<br>
+42. Hedging vs speculation vs arbitrage.<br>
+43. What is the VIX?<br>
+44. Inflation's effect on markets.<br>
+45. What is GDP; why markets care.<br>
+46. Support &amp; resistance.<br>
+47. RSI — what/how.<br>
+48. MACD.<br>
+49. Moving averages; golden/death cross.<br>
+50. Candlestick patterns you know.<br>
+51. Volume — what it signals.<br>
+52. Trend lines / defining a trend.<br>
+53. Open interest.<br>
+54. Contango vs backwardation.<br>
+55. Clearing house / counterparty risk.<br>
+56. Mark-to-market.<br>
+57. The Greeks (name + one line).<br>
+58. Why would anyone sell an option?<br>
+59. Nifty vs Sensex vs S&amp;P vs Dow vs NASDAQ.<br>
+60. What drives crude / gold / USD-INR?<br>
+61. Interest-rate futures mechanics.<br>
+62. SQL: 2nd-highest value.<br>
+63. Python: list vs tuple vs dict.<br>
+64. Big-O with examples.<br>
+65. 4 pillars of OOP.<br>
+66. ACID properties.<br>
+67. What is an index (DB) + trade-off.<br>
+68. Node event loop / single thread.<br>
+69. React virtual DOM.<br>
+70. REST verbs &amp; idempotency.<br>
+71. Async handling of slow LLM call.<br>
+72. Prevent look-ahead in replay.<br>
+73. Defend the emotional-bias score.<br>
+74. Stop LLM hallucination.<br>
+75. TradeLab DB schema.<br>
+76. XP/leaderboard computation.<br>
+77. Security of your app.<br>
+78. What breaks at 100k users?<br>
+79. Docker deployment.<br>
+80. Deal Hunt — pitch it.<br>
+81. Matching same product across sources.<br>
+82. Keeping prices fresh.<br>
+83. Robust scraping.<br>
+84. What's the AI in Deal Hunt?<br>
+85. A real bug you fixed.<br>
+86. Which project taught you most?<br>
+87. What is agentic AI / RAG?<br>
+88. Tell me about Hackfinity.<br>
+89. Rank your skills by confidence.<br>
+90. Prove your pattern-recognition skill.<br>
+91. Class X/XII scores; why CS GATE.<br>
+92. Biggest achievement.<br>
+93. Conflict with a teammate.<br>
+94. A time you cut a loss.<br>
+95. A calculated risk you took.<br>
+96. How do you learn fast?<br>
+97. Comfortable with performance culture?<br>
+98. Stipend expectations.<br>
+99. Will you leave for software?<br>
+100. Describe a decision under uncertainty.
+</div>
+
+<h3>Tier C — Likely (101–160) <span class="stars">&#9733;&#9733;&#9733;</span></h3>
+<div class="two-col small">
+101. Percentage change problem.<br>
+102. Profit &amp; loss problem.<br>
+103. Ratio &amp; proportion problem.<br>
+104. Average (removal/weighted).<br>
+105. Time-speed-distance.<br>
+106. Time &amp; work.<br>
+107. Two-dice probability.<br>
+108. &ldquo;At least one&rdquo; probability.<br>
+109. Expected value of a die.<br>
+110. Number series next term.<br>
+111. Units-digit / remainder.<br>
+112. Permutation vs combination.<br>
+113. Data interpretation set.<br>
+114. Bat-and-ball trick question.<br>
+115. Guesstimate (market volume).<br>
+116. Mean/median/mode/SD.<br>
+117. Simple vs compound interest.<br>
+118. Fraction&harr;percent speed.<br>
+119. Coding-decoding.<br>
+120. Odd-one-out.<br>
+121. SQL joins; WHERE vs HAVING.<br>
+122. Window function use.<br>
+123. SQL vs NoSQL — when.<br>
+124. Normalization.<br>
+125. Primary vs foreign key.<br>
+126. Process vs thread.<br>
+127. TCP vs UDP (latency).<br>
+128. HTTP status codes.<br>
+129. What happens when you type a URL.<br>
+130. Git merge vs rebase.<br>
+131. Middleware in Express.<br>
+132. useState vs useEffect.<br>
+133. Composition vs inheritance.<br>
+134. Overloading vs overriding.<br>
+135. Generators (Python).<br>
+136. Binary search.<br>
+137. Find duplicates efficiently.<br>
+138. FizzBuzz.<br>
+139. Debug a slow endpoint.<br>
+140. Design a leaderboard at scale.<br>
+141. Basis / bid-ask spread.<br>
+142. Spread / relative-value trade.<br>
+143. Yield curve; repo rate.<br>
+144. NFP / CPI / PMI.<br>
+145. Settlement types.<br>
+146. Primary vs secondary market.<br>
+147. Stop-loss discipline.<br>
+148. Loss aversion / FOMO.<br>
+149. Diversification / drawdown.<br>
+150. What makes a good trader?<br>
+151. Leadership example.<br>
+152. A time you were wrong.<br>
+153. Teamwork story.<br>
+154. Handling criticism.<br>
+155. What motivates you?<br>
+156. How do you define success?<br>
+157. Hobbies / astronomy.<br>
+158. Robonox role.<br>
+159. Drone bootcamp relevance.<br>
+160. Certifications — what you applied.
+</div>
+
+<h3>Tier D — Possible (161–200) <span class="stars">&#9733;&#9733;</span></h3>
+<div class="two-col small">
+161. Mixtures &amp; alligation.<br>
+162. Ages problem.<br>
+163. Partnerships.<br>
+164. Pipes &amp; cisterns.<br>
+165. Boats &amp; streams.<br>
+166. Calendars / clocks.<br>
+167. Cards probability.<br>
+168. Set / Venn problem.<br>
+169. Blood relations.<br>
+170. Direction sense.<br>
+171. Seating arrangement.<br>
+172. Syllogisms.<br>
+173. Cube/dice reasoning.<br>
+174. Mensuration.<br>
+175. GIL (Python).<br>
+176. Shallow vs deep copy.<br>
+177. Deadlock conditions.<br>
+178. Mutex vs semaphore.<br>
+179. Paging.<br>
+180. N+1 query problem.<br>
+181. Redis caching.<br>
+182. SQL injection prevention.<br>
+183. CORS.<br>
+184. Secrets/env handling.<br>
+185. Efficient-markets idea.<br>
+186. P/E basics.<br>
+187. Options strategies (spreads/straddle).<br>
+188. What is a swap?<br>
+189. Currency-futures drivers.<br>
+190. How you'd learn rates in a month.<br>
+191. Ethics dilemma.<br>
+192. Handling ambiguity.<br>
+193. Short-term vs long-term thinking.<br>
+194. A time you led vs followed.<br>
+195. Describe yourself in 3 words.<br>
+196. What would teammates say about you?<br>
+197. Why this city / office?<br>
+198. What do you do outside study?<br>
+199. What if we reject you today?<br>
+200. Anything we didn't ask that we should know?
+</div>
+
+<div class="box gold" style="margin-top:14pt;"><span class="bt">Final word, Rahul</span>
+You are not a long-shot candidate pretending to like markets. You are a quantitatively strong engineer who <em>built the thing this job is about</em>. Prepare the &#9733;&#9733;&#9733;&#9733;&#9733; gaps in Section 12, drill the aptitude in Section 6 until it's automatic, and walk in and tell your story with calm conviction. Cut your losses fast, let your winners run, and stay disciplined — in the interview and beyond. Good luck.</div>
+
+</body>
+</html>
